@@ -10,14 +10,16 @@ import numpy as np
 from PolibaCER.Replica.FactCheck.BM25 import seach_bm25, load_or_create_bm25_results
 
 # -------------------------------------------------- START UP DATA -------------------------------------------------
-DATA_PATH = Path(__file__).resolve().parents[0] / "data"
+DATA_PATH = Path(__file__).resolve().parents[1] / "data"
 sentence_model = SentenceTransformer('copenlu/spiced')
 start_idx = 0  # start
 end_idx = 1048  # end
 
 
-# -------------------------------------------------- LOAD BM25 INDEX AND BIOASQ DATA ---------------------------------------------
-def start_BM25_on_BioASQ(inverted_index, claims, output_filename="BioASQ_k20_sentences"):
+# -------------------------------------------------- LOAD BM25 INDEX AND FRAME DATA ---------------------------------------------
+def start_BM25_retrieval(inverted_index, claims, output_filename="DataFrame"):
+
+    DF_DATA_PATH = Path(__file__).resolve().parents[1] / output_filename / "data" / "Results"
 
     query_list = []
     for idx, claim in enumerate(claims[start_idx:end_idx]):
@@ -25,14 +27,15 @@ def start_BM25_on_BioASQ(inverted_index, claims, output_filename="BioASQ_k20_sen
         query_list.append({"id": str(idx + start_idx), "text": claim})
 
 
-    results = load_or_create_bm25_results("BioASQ_BM25_results.json")
+
+    results = load_or_create_bm25_results(output_filename)
     if results is None:
-        results = seach_bm25("BioASQ_BM25_results.json", inverted_index, query_list, top_k=20)
+        results = seach_bm25(output_filename, inverted_index, query_list, top_k=20)
 
 
     # ------------------------------------------------- SELECT TOP SENTENCES -------------------------------------------------
     # Carica il file CSV degli abstract
-    abstracts = pd.read_csv(DATA_PATH / "PubMed_p205.csv")
+    abstracts = pd.read_csv(DATA_PATH / "pubmed_1-5M_abstracts.csv")
 
     # Crea un dizionario di mapping dagli ID degli abstract ai loro testi
     abstract_dict = pd.Series(abstracts.AbstractText.values, index=abstracts.PMID.astype(str)).to_dict()
@@ -107,7 +110,7 @@ def start_BM25_on_BioASQ(inverted_index, claims, output_filename="BioASQ_k20_sen
 
     # ---------------------------------------------------- SAVE TO FILE TO TXT ---------------------------------------------
     # Salva la lista congiunta in un file di testo
-    output_filepath = DATA_PATH / f"{output_filename}.txt"
+    output_filepath = DF_DATA_PATH / f"{output_filename}_k20_sentences.txt"
     with open(output_filepath, "w", encoding="utf-8") as f:
         for line in joint_list:
             f.write(line)
@@ -135,7 +138,7 @@ def start_BM25_on_BioASQ(inverted_index, claims, output_filename="BioASQ_k20_sen
             frase_dict[frase.strip()].append(sentence)
 
     # Scrittura nel file CSV
-    csv_file_path = DATA_PATH / f"{output_filename}.csv"
+    csv_file_path = DF_DATA_PATH / f"{output_filename}_k20_sentences.csv"
     with open(csv_file_path, 'w', newline='', encoding='utf-8') as csvfile:
         csvwriter = csv.writer(csvfile)
         # Scrivere l'intestazione

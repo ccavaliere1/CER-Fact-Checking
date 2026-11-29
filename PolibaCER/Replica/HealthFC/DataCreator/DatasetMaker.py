@@ -9,5 +9,5 @@ def get_healthfc_data():
     hfc_questions = hfc_df.en_claim.tolist()
     hfc_labels = hfc_df.label.tolist()
 
-    hfc_data = {"questions": hfc_questions, "answers": hfc_labels}
+    hfc_data = {"claims": hfc_questions, "labels": hfc_labels}
     return hfc_data

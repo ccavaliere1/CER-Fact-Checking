@@ -14,7 +14,7 @@ from nltk.stem import SnowballStemmer
 from rank_bm25 import BM25Okapi
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data"
-corpus_path = DATA_PATH / "pubmed_landscape_abstracts.csv" #/ "PubMed_p205.csv"
+corpus_path = DATA_PATH / "pubmed_1-5M_abstracts.csv" #/ "PubMed_p205.csv"
 index_output_path = DATA_PATH / "PubMed_BM25Okapi.pkl"
 MIN_DF = 10
 
@@ -141,12 +141,12 @@ def seach_bm25(results_path, inverted_index, query_list, top_k=20,):
     return results
 
 
-def load_or_create_bm25_results(results_path) -> dict | None:
+def load_or_create_bm25_results(output_filename) -> dict | None:
     """Controlla se esiste 'results_path' e lo carica come {idx: {pmid: score}}."""
-    file_path = DATA_PATH / results_path
+    file_path = Path(__file__).resolve().parents[1] / output_filename / "data" / "Results" / f"{output_filename}_BM25_results.json"
 
     if not file_path.exists():
-        print(f"Nessun file '{results_path}' trovato su disco.\nPROCEDO A CREARE L'INDICE BM25 E A SALVARLO SU DISCO...")
+        print(f"Nessun file '{file_path}' trovato su disco.\nPROCEDO A CREARE L'INDICE BM25 E A SALVARLO SU DISCO...")
         return None
 
     with open(file_path, mode="r", encoding="utf-8") as f:
@@ -158,14 +158,14 @@ def load_or_create_bm25_results(results_path) -> dict | None:
         for idx, pmid_scores in raw_data.items()
     }
 
-    print(f"Caricati {len(formatted_results)} risultati BM25 da '{results_path}'")
+    print(f"Caricati {len(formatted_results)} risultati BM25 da '{file_path}'")
     return formatted_results
 
 
 
-def save_bm25_results_json(results, results_path) -> Path:
-    """Salva i risultati BM25 in formato JSON con nome 'results_path.json'."""
-    file_path = DATA_PATH / results_path
+def save_bm25_results_json(results, output_filename) -> Path:
+    """Salva i risultati BM25 in formato JSON con nome 'output_filename_BM25_results.json'."""
+    file_path = Path(__file__).resolve().parents[1] / output_filename / "data" / "Results" / f"{output_filename}_BM25_results.json"
 
     serializable_results = {
         str(idx): {str(pmid): float(score) for pmid, score in pmid_scores.items()}
@@ -176,5 +176,3 @@ def save_bm25_results_json(results, results_path) -> Path:
         json.dump(serializable_results, f, indent=2, ensure_ascii=False)
 
     return file_path
-
-load_bm25_index()

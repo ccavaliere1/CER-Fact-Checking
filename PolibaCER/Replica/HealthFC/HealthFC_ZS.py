@@ -4,7 +4,7 @@ import pandas as pd
 from huggingface_hub.utils import tqdm
 from sklearn.metrics import precision_score, recall_score, f1_score
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
-from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_on_BioASQ
+from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.HealthFC.DataCreator.DatasetMaker import get_healthfc_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
 from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
@@ -14,14 +14,14 @@ healthFC_path = DATA_PATH / "HealthFC_k20_sentences.csv"
 final_result_name = "HealthFC_ZS_final_results"
 LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 START_INDEX = 0
-NUM_ROWS = 100
+NUM_ROWS = 750
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 healthFC_data = get_healthfc_data()
-claims = healthFC_data["questions"]
+claims = healthFC_data["claims"]
 label_map = {0: "True", 1: "NEI", 2: "False",
              "0": "True", "1": "NEI", "2": "False"}
-true_labels = [label_map.get(label, label) for label in healthFC_data["answers"]]
+true_labels = [label_map.get(label, label) for label in healthFC_data["labels"]]
 
 
 
@@ -31,7 +31,7 @@ inverted_index = load_bm25_index()
 # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
 if not healthFC_path.exists():
     print(f"Nessun file '{healthFC_path}' trovato su disco.\nPROCEDO A CREARE L'INDICE BM25 E A SALVARLO SU DISCO...")
-    start_BM25_on_BioASQ(inverted_index, claims, output_filename="HealthFC_k20_sentences")
+    start_BM25_retrieval(inverted_index, claims, output_filename="HealthFC")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(healthFC_path)
@@ -57,10 +57,15 @@ true_labels_dataframe = pd.DataFrame({
 source_dataframe = dataframe.merge(true_labels_dataframe, on="Frase", how="left", validate="one_to_one")
 final_dataframe = source_dataframe.merge(justified_rows, left_on="Frase", right_on="Claim", how="inner", validate="one_to_one")
 
-if final_dataframe["True Label"].isna().any():
-    print("Count of missing 'True Label' values:", final_dataframe["True Label"].isna().sum())
-    final_dataframe["True Label"].dropna(inplace=True)
-    print("Warning: Removed rows with missing 'True Label' values.")
+final_dataframe["True Label"] = final_dataframe["True Label"].replace(
+    r"^\s*$", pd.NA, regex=True
+)
+missing_labels = final_dataframe["True Label"].isna()
+missing_count = int(missing_labels.sum())
+if missing_count:
+    print(f"Count of missing 'True Label' values: {missing_count}")
+    final_dataframe = final_dataframe.loc[~missing_labels].copy()
+    print(f"Removed {missing_count} rows with missing 'True Label' values.")
 
 final_dataframe = final_dataframe.rename(columns={
     "Predicted label": "Predicted Label",
@@ -98,7 +103,7 @@ data = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'r', encoding='utf-8') as infile:
     for line in infile:
         sequence, label = parse_line(line)
-        true_label = final_dataframe.loc[final_dataframe['Claim'] == sequence, 'True Label'].values[0] if not final_dataframe.loc[final_dataframe['Claim'] == sequence].empty else 1
+        true_label = final_dataframe.loc[final_dataframe['Claim'] == sequence, 'True Label'].values[0] if not final_dataframe.loc[final_dataframe['Claim'] == sequence].empty else "NEI"
         data.append([sequence, label, true_label])
 print(f"Risultati zero-shot salvati in {str(DATA_PATH)}/{final_result_name}.csv")
 
@@ -107,9 +112,19 @@ df = pd.DataFrame(data, columns=['sequence', 'label', 'True Label'])
 df.to_csv(DATA_PATH / f"{final_result_name}.csv", index=False)
 
 # -------------------------------------------- METRICS ------------------------------------------- #
-precision = precision_score(final_dataframe["True Label"], df["label"], average="macro")
-recall = recall_score(final_dataframe["True Label"], df["label"], average="macro")
-f1 = f1_score(final_dataframe["True Label"], df["label"], average="macro")
+df["label"] = df["label"].astype("string").str.strip().str.lower()
+df["True Label"] = df["True Label"].astype("string").str.strip().str.lower()
+eval_df = df[
+    df["True Label"].isin(["true", "false", "nei"])
+    & df["label"].isin(["true", "false", "nei"])
+]
+if eval_df.empty:
+    raise ValueError("No valid yes/no label pairs available to compute metrics.")
+
+precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
+recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
+f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
+
 
 print(f"Precision: {precision:.4f}")
 print(f"Recall: {recall:.4f}")

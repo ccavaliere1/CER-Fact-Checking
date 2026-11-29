@@ -1,4 +1,5 @@
-﻿import pandas as pd
+﻿from pathlib import Path
+import pandas as pd
 import numpy as np
 from sentence_transformers import SentenceTransformer, util
 import torch
@@ -8,10 +9,12 @@ import logging
 # Imposta logging per monitorare il processo
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s')
 
+
+DATA_PATH = Path(__file__).resolve().parents[0] / "data"
 # File paths
-corpus_path = "/content/drive/MyDrive/Scifact_elaborazione/corpus_train.csv"
-questions_path = "/content/drive/MyDrive/Scifact_elaborazione/claims_train.csv"
-output_path = "retrieval_results_dense_scifact.csv"
+corpus_path = DATA_PATH / "scifact_corpus.csv"
+questions_path = DATA_PATH / "scifact_claims_train.csv"
+output_path = DATA_PATH / "retrieval_results_dense_scifact.csv"
 
 # Caricamento dei dati
 logging.info("Caricamento dei file CSV...")

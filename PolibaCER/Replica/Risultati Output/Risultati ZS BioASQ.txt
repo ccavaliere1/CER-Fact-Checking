@@ -1,0 +1,10 @@
+Indice BM25 caricato da C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\data\PubMed_BM25Okapi.pkl
+Dataframe loaded successfully. Starting justification process...
+Justifying claims: 100%|██████████| 744/744 [48:10<00:00,  3.88s/claim]
+Justified dataframe saved to C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\BioASQ\data\Results\BioASQ_justified_results.csv
+Removing 6 rows with missing 'True Label'.
+Classifying claims: 100%|██████████| 738/738 [34:08<00:00,  2.78s/claim]
+Risultati zero-shot salvati in C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\BioASQ\data\Results/BioASQ_ZS_final_results.csv
+Precision: 0.6423
+Recall: 0.7075
+F1 Score: 0.6532

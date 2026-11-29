@@ -17,5 +17,5 @@ def get_bioasq_data():
             bioasq_questions.append(question)
             bioasq_answers.append(answer)
 
-    bioasq_data = {"questions": bioasq_questions, "answers": bioasq_answers}
+    bioasq_data = {"claims": bioasq_questions, "labels": bioasq_answers}
     return bioasq_data
