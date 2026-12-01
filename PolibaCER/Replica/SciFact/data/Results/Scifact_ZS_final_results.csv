@@ -1,11 +1,283 @@
 sequence,label,True Label
-0-dimensional biomaterials lack inductive properties.,False,NEI
+0-dimensional biomaterials lack inductive properties.,True,NEI
 1 in 5 million in UK have abnormal PrP positivity.,False,False
 1-1% of colorectal cancer patients are diagnosed with regional or distant metastases.,True,NEI
 10% of sudden infant death syndrome (SIDS) deaths happen in newborns aged less than 6 months.,True,NEI
-32% of liver transplantation programs required patients to discontinue methadone treatment in 2001.,True,True
-4-PBA treatment decreases endoplasmic reticulum stress in response to general endoplasmic reticulum stress markers.,NEI,NEI
-4-PBA treatment raises endoplasmic reticulum stress in response to general endoplasmic reticulum stress markers.,NEI,NEI
+32% of liver transplantation programs required patients to discontinue methadone treatment in 2001.,NEI,True
+4-PBA treatment decreases endoplasmic reticulum stress in response to general endoplasmic reticulum stress markers.,True,NEI
+4-PBA treatment raises endoplasmic reticulum stress in response to general endoplasmic reticulum stress markers.,False,NEI
 40mg/day dosage of folic acid and 2mg/day dosage of vitamin B12 does not affect chronic kidney disease (CKD) progression.,True,True
-,False,NEI
+,True,NEI
 50% of patients exposed to radiation have activated markers of mesenchymal stem cells.,NEI,NEI
+53% of perinatal mortality is due to low birth weight.,False,NEI
+61% of colorectal cancer patients are diagnosed with regional or distant metastases.,NEI,NEI
+7-day-old adult Caenorhabditis elegans exhibit approximately 5% of the learning capacity seen in 1-day old adults.,True,NEI
+7-day-old adult Caenorhabditis elegans exhibit approximately 75% of the learning capacity seen in 1-day old adults.,True,NEI
+70% of burn patients are admitted for hospitalization and further treatment after appearing at hospital emergency wards or outpatient clinics.,NEI,NEI
+76-85% of people with severe mental disorder receive no treatment in low and middle income countries.,True,True
+90% of patients with melanoma and an objective response to PD-1 blockade will experience a progression in their melanoma.,NEI,NEI
+90% of sudden infant death syndrome (SIDS) deaths happen in newborns aged less than 6 months.,True,NEI
+A 100g dose of chloroquine chemoprophylactic regimen results in retinal toxicity after 1 year of weekly intake.,False,NEI
+A 100g dose of chloroquine chemoprophylactic regimen results in retinal toxicity after 5-6 years of weekly intake.,False,NEI
+A T helper 2 cell (Th2) environment impedes disease development in patients with systemic lupus erythematosus (SLE).,True,False
+,True,NEI
+,False,NEI
+A deficiency of folate increases blood levels of homocysteine.,True,True
+A deficiency of vitamin B12 decreases blood levels of homocysteine.,False,NEI
+A deficiency of vitamin B6 decreases blood levels of homocysteine.,False,NEI
+A diminished ovarian reserve does not solely indicate infertility in an a priori non-infertile population.,True,True
+"A diminished ovarian reserve is a very strong indicator of infertility, even in an a priori non-infertile population.",False,False
+A high microerythrocyte count protects against severe anemia in homozygous alpha (+)- thalassemia trait subjects.,True,True
+A low percentage of hematopoietic progenitor cells are susceptible to HIV-1 infection ex vivo.,True,NEI
+A mutation in HNF4A leads to an increased risk of developing diabetes by the age of 14 years.,True,True
+A mutation in HNF4A leads to an increased risk of diabetes by the age of 14 years.,True,NEI
+A single nucleotide variant the gene DGKK is strongly associated with increased risk of hypospadias.,True,True
+A strong bias in the phage genome locations where the spacers were derived has been observed in many CRISPR subtypes that confer the immunity to phage.,True,True
+ALDH1 expression is associated with poorer prognosis for breast cancer primary tumors.,True,True
+AMP-activated protein kinase (AMPK) activation reduces inflammation-related fibrosis in the lungs.,True,True
+APOE4 expression in iPSC-derived neurons results in decreased tau phosphorylation.,False,False
+ART has no effect on the infectiveness of HIV-positive people.,False,False
+ART substantially reduces infectiveness of HIV-positive people.,True,True
+ATF4 is a general endoplasmic reticulum stress marker.,True,NEI
+ATM and Rad3 related protein are critical for sensing DNA damage.,NEI,NEI
+ATM and Rad3 related protein have no role in sensing DNA damage.,False,NEI
+AZT given with ribavirin increases anemia.,False,NEI
+Activated Cdk5 phosphorylates the ATM protein in response to DNA damage.,True,True
+Activated Cdk5 regulates DNA damage-induced neuronal death.,True,True
+Activation of PPM1D enhances p53 function.,False,False
+Activation of the Rac1 homolog CED-10 kills viable cells in SRGP-1 mutant Caenorhabditis elegans.,True,True
+Activator-inhibitor pairs are provided ventrally by Xrl-sizzled.,False,NEI
+Active H. pylori urease has a polymeric structure consisting of five distinct subunits.,True,NEI
+Active Ly49Q induces neutrophil polarization.,True,True
+Active Ly49Q prevents neutrophil polarization.,False,False
+Active caspase-11 participate in regulating phagosome-lysosome fusion.,True,True
+Active caspase-11 protein promotes pyroptosis.,True,True
+Acute ablation of KRAS causes severe growth impairment.,True,NEI
+Acute ablation of Snail in the embryonic cortex affects the proliferation and number of embryonic cortical precursors.,True,NEI
+"Addition of BMP4, activin A, CHIR99021, and SU504 to reprogramming fibroblasts generates, expands and maintains cardiovascular progenitor cells (CPCs)",False,NEI
+Adult tissue-resident macrophages are seeded before birth.,True,True
+Adult tissue-resident macrophages possess a self-renewing capacity.,True,True
+Adult tissue-resident macrophages stem from the embryonal yolk sac and fetal liver.,True,NEI
+Aged patients are less susceptible to ischaemia/reperfusion injury.,True,NEI
+Aged patients are more susceptible to ischaemia/reperfusion injury.,True,NEI
+Aggravated inflammation is dependent on NLRP3 inflammasome activation.,True,True
+Albendazole is used to treat soil-transmitted helminths.,NEI,NEI
+Algerian physicians constitue the largest component of sub-Saharan Africa-trained physicians in the United States.,NEI,NEI
+Alirocumab treatment reduces apo(a) fractional clearance rate.,False,False
+Allogeneic mechanical circulatory support is not as effective as autologous mechanical circulatory support for treating acute myocardial infarction.,False,False
+Alteration of origin firing causes changes in termination zones of Okazaki fragments.,True,False
+Ambulatory blood pressure monitoring is inaccurate at diagnosing hypertension.,False,False
+Amitriptyline is an effective treatment for chronic tension-type headaches.,True,True
+An M2-like phenotype in brown adipose tissue macrophages is quickly induced by cold exposure.,True,True
+Androgenetic haploid mouse embryonic stem cells (ESCs) can be derived and genetically manipulated in vitro.,False,True
+Angiotensin converting enzyme inhibitors are associated with decreased risk for functional renal insufficiency.,False,False
+Anthrax spores are very difficult to dispose once they are dispersed.,True,True
+Anthrax spores remain deadly until affected areas are decontaminated.,True,True
+Antidepressants increase the severity of migraines.,False,False
+Antidepressants reduce the severity of migraines.,True,True
+Antimicrobial agents are less effective due to the pressure of antimicrobial usage.,True,True
+Antimicrobial agents are more effective due to the pressure of antimicrobial usage.,False,False
+Antiretroviral therapy increases rates of tuberculosis across a broad range of CD4 strata.,False,False
+"Approximately 250,000 people are infected with human T-cell lymphotropic virus type 1 in the United Kingdom.",True,NEI
+Assessing treatment adherence is more beneficial to clinical practice than measuring routine outcomes.,NEI,NEI
+Asymptomatic visual impairment screening in elderly populations leads to improved vision.,True,False
+At least 85% of patients exposed to radiation have activated markers of myofibroblasts.,False,NEI
+Autologous transplantation of mesenchymal stem cells has better graft function than induction therapy with anti-interleukin-2 receptor antibodies.,True,True
+Autophagy deficiency in the liver increases vulnerability to insulin resistance.,False,False
+B cells go though plasmablast differentiation and antibody production by continuous expression of EBI2.,True,True
+B3-Galectin decreases cell resistance to tyrosine kinase inhibitors (TKIs) by engaging the alternate KRAS-RalB signaling complex downstream of EGFR.,False,NEI
+B3-Galectin increases cell resistance to tyrosine kinase inhibitors (TKIs) by engaging the alternate KRAS-RalB signaling complex downstream of EGFR.,True,NEI
+BCL-2 activation antagonizes the apoptotic effects of c-Myc.,False,True
+BCL-2 promotes the apoptotic effects of c-Myc.,False,False
+BLM gene encodes RecQ-class DNA helicase.,True,True
+,True,NEI
+Bacterial meningitis can be diagnosed on the basis of positive cerebrospinal fluid (CSF) cultures.,NEI,True
+Bacteriophagaes MS2 and Qβ are members of the Leviviridae.,True,NEI
+Bariatric surgery increases rates of colorectal cancer.,False,True
+Bariatric surgery increases rates of postmenopausal breast cancer.,NEI,True
+Bariatric surgery leads to negative outcomes in mental health.,False,False
+Bariatric surgery leads to positive outcomes in mental health.,True,True
+Bariatric surgery reduces colorectal cancer.,NEI,False
+Bariatric surgery reduces postmenopausal breast cancer.,NEI,False
+Basophils promote disease development in patients with systemic lupus erythematosus (SLE).,True,True
+Bcp1 is a chaperone for Rpl23.,True,NEI
+Beta-band coherence is diminished for visible stimuli over invisible stimuli.,False,NEI
+Beta-band coherence is enhanced for visible stimuli over invisible stimuli.,NEI,NEI
+BiP is a general endoplasmic reticulum stress marker.,True,NEI
+Binding of p53 to enhancer regions (p53BERs) regulates the activity of p53 transcription and cell cycle arrest through the production of p53-dependent eRNAs.,True,True
+Birth-weight is negatively associated with breast cancer.,False,False
+Blocking the interaction between TDP-43 and respiratory complex I proteins ND3 and ND6 prevents TDP-43-induced neuronal loss.,False,True
+Bone Marrow (BM) transplantation is used to treat acute myeloid leukemia (AML),False,NEI
+,True,NEI
+British female students are bullied more than British male students.,False,NEI
+British male students are bullied more than British female students.,False,NEI
+Broadly HIV-1 Neutralizing Antibodies (bnAb) 10EB have no affinity for phospholipids.,True,True
+C2 works synergistically with A-769662 to activate dephosphorylated AMPK.,NEI,True
+CCL19 is a ligand for CCR7.,NEI,True
+CCL19 is predominantly present within dLNs.,False,NEI
+"CD28 initiates tonic signaling in conventional T cells, which causes an exhaustion phenotype and limited efficiency.",True,True
+CD28 signals regulate trafficking of murine auto-reactive T cells into target tissues.,False,True
+CD44v6 is not associated with constitutive and reprogrammed cancer stem cells driving cancer metastasis.,False,False
+CDK6 shows impaired binding to loss-of-function variants of p18 INK4C.,True,NEI
+CDK6 shows improved binding to loss-of-function variants of p18 INK4C.,False,NEI
+CHOP is a general endoplasmic reticulum stress marker.,True,NEI
+COPI coatmer is involved in lipid homeostasis.,True,True
+COPI coatmer is involved in viral replication.,True,NEI
+CRP is positively correlated with postoperative mortality following Coronary Artery Bypass Graft (CABG) surgery.,True,NEI
+Ca2+ cycling controls whole-body energy homeostasis in beige fat.,True,True
+Ca2+ cycling is a UCP1-dependent thermogenic mechanism.,NEI,False
+Ca2+ cycling is a UCP1-independent thermogenic mechanism.,NEI,True
+Cancer cells can stimulate the accumulation of intra-tumoural myeloid-derived suppressor cells by promoting granulocyte colony stimulating factor production.,True,True
+Cancer-associated fibroblasts (CAFs) are constituents of tumor microenvironments,True,NEI
+Cancer-associated fibroblasts (CAFs) have no known interaction with cancer cells in the formation and activation of CAFs.,False,NEI
+Cancer-associated fibroblasts (CAFs) interact with cancer cells to mediate formation and activation of CAFs.,NEI,NEI
+Cancers that initially benefit from epidermal growth factor receptor targeted therapies later become refractory through several mechanisms.,True,True
+Cardiac tissue-resident macrophages directly contribute to electrical activity.,True,True
+Carriers of HNF4A mutations are at reduced risk for diabetes.,False,NEI
+Cell autonomous sex determination in somatic cells occurs in Galliformes.,True,True
+Cellular clocks are associated with mitosis timing in NIH 3T3 cells.,True,True
+Cellular clocks are not predictive of mitosis timing in NIH 3T3 cells.,False,False
+"Cellular differentiation of embryonic stem cells is accompanied by changes in replication timing, transcription and nuclear localization.",True,True
+Certain immunomodulator-human dialyzable leukocyte extract (hDLE) peptides are recognized by toll-like receptors (TLRs) on macrophages and dendritic cells.,True,NEI
+Charcoal is an effective treatment for acute paraquat poisoning.,False,False
+Charcoal shows no benefit for acute paraquat poisoning.,True,True
+Chemical injury represses transglutaminase 2 activity.,False,NEI
+Chenodeoxycholic acid treatment decreases brown adipose tissue activity.,False,False
+Chenodeoxycholic acid treatment increases brown adipose tissue activity.,True,True
+Chinese individuals with TT homozygosity in the MTHFR gene are less vulnerable to strokes caused by low levels of folate intake.,NEI,NEI
+Chinese individuals with TT homozygosity in the MTHFR gene are more vulnerable to strokes caused by low levels of folate intake.,True,NEI
+Chlamydia trachomatis is most prevalent in the UK among individuals in their 50s and 60s.,NEI,NEI
+Chlamydia trachomatis is most prevalent in the UK among sexually-experienced individuals aged 16 to 24.,True,True
+"Cholesterol loading induces KLF4 expression in VSMCs, resulting in the expression of pro-inflammatory cytokines.",False,True
+Chronic HIV stimulation of B cells leads to the premature exhaustion of B cells.,True,NEI
+Cis-acting lncRNAs control the expression of genes that are positioned in the vicinity of their transcription sites.,True,NEI
+Citrullinated proteins externalized in neutrophil extracellular traps act indirectly to disrupt the inflammatory cycle.,False,False
+Citrullinated proteins externalized in neutrophil extracellular traps act indirectly to perpetuate the inflammatory cycle via induction of autoantibodies.,False,True
+Clathrin stabilizes the spindle fiber apparatus during mitosis.,True,True
+Cnn1 recruitment varies with cell cycle timing.,NEI,True
+Cognitive behavioral therapy is an ineffective treatment for insomnia,False,False
+Combination nicotine replacement therapies with varenicline or bupropion are more effective after 12 weeks of reatment compared to varenicline monotherapy.,False,True
+"Commelina yellow mottle virus (ComYMV) has three typical badnavirus ORFs, capable of encoding proteins 23, 15, and 216 kD.",True,True
+,False,NEI
+Comparative transcriptome analysis identified new platelet proteins with structural features suggesting a role in platelet function.,True,True
+Concentrations of SNV and CNV in stem-cell regulatory elements and binding sites of transcription factors in iPSC-lines are distinct from their founding cells.,NEI,NEI
+Consumption of whole fruits increases the risk of type 2 diabetes.,False,False
+Continued HHV-8 transmission among MSM in San Francisco may be explained by urogenital contact.,NEI,NEI
+Converting apoE4 to apoE3 by gene editing prevents the pathology associated with apoE4 in human iPSCderived neurons.,True,True
+Converting apoE4 to apoE3 by gene editing worsens the pathology associated with apoE4 in human iPSCderived neurons.,False,False
+Cost effectiveness evaluations based on cRCT data accurately reflect prices for patients in actual clinical practice.,False,False
+Cost effectiveness evaluations based on cRCT data lack external validity.,True,True
+Crossover hot spots are found within gene promoters in Saccharomyces cerevisiae.,False,NEI
+Cyclin A2 destruction is necessary to switch from unstable to stable kt-mt attachments in mitosis.,True,True
+Cytochrome c is transferred from cytosol to the mitochondrial intermembrane space during apoptosis.,False,False
+Cytosolic proteins bind to iron-responsive elements on mRNAs coding for TFRC1.,NEI,NEI
+DMS3 protein enables Pol V transcription in vivo.,NEI,NEI
+DRD1 proteins enable Pol V transcription in vivo.,True,True
+DUSP4 decreases apoptosis.,True,False
+DUSP4 downregulation deactivates the Ras-ERK pathway,False,False
+DUSP4 increases apoptosis.,NEI,True
+De novo assembly of sequence data has fewer specific contigs than unassembled sequence data.,False,NEI
+De novo assembly of sequence data has shorter contigs than unassembled sequence data.,NEI,NEI
+Decrease of p62 in prostate tumor stroma results in defective autophagy.,True,NEI
+Decreased conversion of PGE 2 to PPARy ligand 15-ket-PGE 2 causes accumulation of PGE.,True,NEI
+Decreased diastolic blood pressure (DBP) is associated with abdominal aortic aneurysm.,True,False
+Deleting Raptor increases G-CSF levels.,NEI,NEI
+Deletion of ATM and Rad3 related protein is not predictive of acute tissue loss.,False,NEI
+Deletion of ATM and Rad3 related protein leads to acute tissue loss.,False,NEI
+Deltex has no known interactions with eIF3f.,False,False
+Deltex interacts with eIF3. There is no known interaction between Deltex and elF3,False,False
+Depletion of T-helper 17 (Th17) cells during simian immunodeficiency virus (SIV) infection decreases dissemination of Salmonella Typhimurium from the gut.,False,False
+Depletion of T-helper 17 (Th17) cells during simian immunodeficiency virus (SIV) infection increases dissemination of Salmonella Typhimurium from the gut.,True,True
+Depletion of nitric oxide is responsible for vasospasm.,True,True
+Deregulation of HAND2 is a crucial step in endometrial carcinogenesis in mice.,True,True
+Destination container port throughput(CPT) is negatively related to dengue virus (DENV-1) diffusion in air traffic shipments.,True,NEI
+Destination container port throughput(CPT) is positively related to dengue virus (DENV-1) diffusion in air traffic shipments.,True,NEI
+Dexamethasone increases risk of postoperative bleeding.,True,True
+Diabetes remission occurs less in people treated with conventional therapy than in people treated with laparoscopic adjustable gastric banding surgery.,True,True
+Diabetes remission occurs more in people treated with conventional therapy than in people treated with laparoscopic adjustable gastric banding surgery.,False,False
+Diabetic patients with acute coronary syndrome experience decreased short-term and long-term risk for bleeding events.,NEI,False
+"Differentiated E2f-1, -2, -3 TKO cells in the intestine do not exhibit apoptosis.",True,NEI
+Differentiation of progenitor cells to myeloid cells is skewed upon activation of insulin signaling.,NEI,False
+Differentiation of progenitor cells to myeloid cells is skewed when insulin signaling is suppressed.,NEI,True
+Diminished ovarian reserve is a reliable indicator of infertility in a non-infertile population.,False,False
+Distant CREs are important for transcriptional regulation.,True,NEI
+Distant CREs are less conserved among species.,True,NEI
+Drosophila supracellular actomyosin structures are found at boundaries in wing imaginal discs.,NEI,True
+Dscam1 acts as a hypervariable pattern-recognition receptor for the immune system.,True,True
+,True,NEI
+,False,NEI
+During the primary early antibody response activated B cells migrate toward the inner-and outer follicular areas where oxysterol accumulation is generated by stromal cells.,True,NEI
+EG7 tumors can be killed by systemic oxaliplatin primed CD8+ T cells from the tumor-draining lymph node cells.,True,NEI
+EGR2 is important to myelination of the peripheral nervous system.,True,NEI
+ER-localized phosphatase Sac1 processes PI4P through coordination with OSBP and the endosome-localized protein sorting nexin 2.,True,NEI
+ERAP1 SNPs are epistatic to HLA alleles for ankylosing spondylitis.,False,True
+Early patent ductus ateriosus (PDA) screening decreases in-hospital mortality.,NEI,True
+Early patent ductus ateriosus (PDA) screening increases in-hospital mortality.,NEI,False
+"Ectopic expression of Sall4, Nanog, Esrrb, and Lin28 generates induced pluripotent stem cells from mouse embryonic fibroblasts more efficiently than other factor combinations.",False,True
+Egr2 regulates the homeostasis of B and T cells.,True,True
+Egr3 regulates the homeostasis of B and T cells.,True,True
+Eilat virus (EILV) produced in mosquitos elicits rapid and long-lasting neutralizing antibodies in nonhuman primates.,False,True
+Elevated cell-free mitochondrial DNA levels are associated with mortality.,True,True
+Eliminating the last sporadic cases of malaria requires considerable funding.,True,NEI
+Emodin forms hydrogen bonds with residues involved in PGAM1 substrate binding.,True,NEI
+Energy balance requires hypothalamic glutamate neurotransmission.,True,True
+Enhanced early production of inflammatory chemokines damages viral control in the lung.,False,False
+Environmental factors can influence the development of breast cancer.,True,True
+Environmentally-induced senescence is mimicked in disease modeling by adding specific molecules to the culture system.,True,True
+Epidemiological disease burden from noncommunicable diseases is more prevalent in high economic settings.,False,NEI
+Ethanol stress increases the expression of IBP in bacteria.,NEI,NEI
+Ethanol stress increases the expression of PSP in bacteria.,False,NEI
+Ethanol stress increases the expression of SRL in bacteria.,NEI,NEI
+Ethanol stress lowers the expression of PSP in bacteria.,NEI,NEI
+Ethanol stress reduces the expression of SRL in bacteria.,True,NEI
+Excess gestational weight gain is associated with obesity-related pregnancy outcomes.,NEI,True
+Exercise increases cancer mortality rates among Chinese citizens.,False,False
+Exercise reduces cancer mortality rates among Chinese citizens.,NEI,True
+Exhaustion of B cells contributes to poor Ab response in HIV-infected individuals.,NEI,NEI
+Exposure to fine particulate air pollution is unrelated to anxiety prevalence.,True,False
+"Expression of MSX2 is induced 3 hours after the addition of BMP4, which is earlier than T and CDX2.",False,NEI
+Expression of oncolytic virus antigens as peptides makes relapse more likely.,True,NEI
+Expression of oncolytic virus antigens as peptides permits additional protection against relapse.,False,NEI
+F4/80+ macrophages regulate mature osteoblast maintenance.,NEI,NEI
+FACT and other histone chaperone(s) compensate for Histone 2A (H2A)-histone 2B (H2B) dimer eviction during the histone exchange process.,True,NEI
+Female carriers of the Apolipoprotein E4 (APOE4) allele have decreased risk for dementia.,False,False
+,NEI,NEI
+Female carriers of the Apolipoprotein E4 (APOE4) allele have longer lifetime exposure to estrogen due to an increased reproductive period.,NEI,True
+Female carriers of the Apolipoprotein E4 (APOE4) allele have shorter lifetime exposure to estrogen due to a decreased reproductive period.,True,False
+Fibroblast Growth Factor is a ligand which signals through receptor tyrosine kinases.,NEI,NEI
+Fibroblast growth factor 21 protects against atherosclerosis by modulating adiponectin and SREBP2 levels.,True,True
+Flexible molecules experience less steric hindrance in the tumor microenviroment than rigid molecules.,True,NEI
+Folate and vitamin B12 levels influence the association between homocysteine and preeclampsia.,NEI,NEI
+"For every 1,000 children with cerebral palsy, more than 300 of them are premature or underweight at birth.",True,NEI
+Forkhead 0 (fox0) transcription factors are involved in apoptosis.,NEI,True
+Forkhead 0 (fox0) transcription factors are involved in cellular differentiation.,True,True
+Formation of N-terminal pyroglutamate by glutamine cyclase (GC) competes with NTAQ1 for Nt-Gln substrates.,NEI,NEI
+FoxO3a activation in neuronal death is inhibited by reactive oxygen species (ROS).,False,False
+Foxk2 regulates autophagy genes in muscle cells and fibroblast cells.,True,True
+Foxp3 enables the expression of transcriptional regulators implicated in memory T cell development.,True,NEI
+Foxp3 represses the expression of transcriptional regulators implicated in memory T cell development.,True,NEI
+G-CSF increases the expansion and infiltration of MDSCs into tumors.,True,True
+GATA3 regulates cell cycle progression in bone marrow hematopoietic stem cells.,True,True
+GATA3 regulates self-renewal capacity in bone marrow hematopoietic stem cells.,True,True
+Gastric infection with Helicobacter pylori decreases risk of gastric cancer in humans.,False,False
+Gastric infection with Helicobacter pylori increases risk of gastric cancer in humans.,True,True
+Gastric lavage is an effective treatment for acute paraquat poisoning.,True,NEI
+General exercise therapy is more effective than rotator cuff exercises in reducing pain and improving function of the shoulder.,NEI,False
+General exercise therapy is more effective than scapular stabilizer exercises in reducing pain and improving function of the shoulder.,NEI,False
+Genes involved in pre-mRNA splicing have a significant impact on genome stability.,True,True
+Genes regulated by Esrrb transcription factor are sensitive to Mbd3 function.,False,NEI
+Genetic deficiency of mast cells leads to decreased weight gain in a mouse model of diet-induced obesity.,True,True
+Genetic deletion of JAM-A increases gut permeability.,False,True
+Genomic aberrations of metastases provide information for targeted therapy.,False,True
+,False,NEI
+Glial calcium waves influence seizures.,False,True
+"Glioblastoma multiforme (GBM) is characterized by extensive invasion, rapid growth, necrosis, and angiogenesis.",True,True
+Glucose restriction to 0.05% reduces RLS (replicative life span) by 20-40% in S. cerevisiae.,NEI,NEI
+Gpr124 increases BBB breakdown in mouse models of ischemic stroke.,False,False
+Gpr124 suppresses BBB breakdown in mouse models of ischemic stroke.,True,True
+Guanine nucleotide dissociation inhibitor (Rho-GDI) interacts with the p75 NTR death domain,True,NEI
+Guanine nucleotide exchange factors (GEFs) mediate RhoA activation in response to tensional forces on fibronectin-binding integrins.,True,True
+"H4 G94P proteins induce chromatin assembly, which increases free histones.",NEI,NEI
+H4 G94P proteins suppress degradation of free histones via Rad53-dependent mechanisms.,NEI,NEI
+HAND2 methylation is a key step in early endometrial carcinogenesis.,True,True
+HOXB4 facilitates HSC expansion when co-cultured with HSCs.,True,NEI
