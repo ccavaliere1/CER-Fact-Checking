@@ -26,7 +26,7 @@ inverted_index = load_bm25_index()
 
 # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
 if not bioASQ_path.exists():
-    print(f"Nessun file '{bioASQ_path}' trovato su disco.\nPROCEDO A CREARE L'INDICE BM25 E A SALVARLO SU DISCO...")
+    print(f"Nessun file '{bioASQ_path}' trovato su disco.\nCreo il file...")
     start_BM25_retrieval(inverted_index, claims, output_filename="BioASQ")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #

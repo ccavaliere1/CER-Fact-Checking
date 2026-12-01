@@ -1,0 +1,150 @@
+﻿import re
+from pathlib import Path
+import pandas as pd
+from huggingface_hub.utils import tqdm
+from sklearn.metrics import precision_score, recall_score, f1_score
+from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
+from PolibaCER.Replica.SciFact.Dense_Retriver import search_top_k_sentences, load_dense_retrive_results
+from PolibaCER.Replica.SciFact.DataCreator.DatasetMaker import get_scifact_data
+from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
+
+DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
+scifact_path = DATA_PATH / "Scifact_k20_sentences.csv"
+final_result_name = "Scifact_ZS_final_results"
+justificated_outpath = DATA_PATH / "Scifact_justified_results.csv"
+LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+START_INDEX = 0
+NUM_ROWS = 300
+
+NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
+
+# -------------------------------------------- LOAD DATA ------------------------------------------- #
+train_data, val_data, test_data = get_scifact_data()
+claims = val_data["claims"]
+true_labels = val_data["labels"]
+
+# -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
+dr_results = load_dense_retrive_results("SciFact")
+
+# -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
+if not scifact_path.exists():
+    print(f"Nessun file '{scifact_path}' trovato su disco.\nCreo il file...")
+    search_top_k_sentences(dr_results, output_filename="Scifact", k=3)
+
+# --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
+dataframe = pd.read_csv(scifact_path)
+print("Dataframe loaded successfully. Starting justification process...")
+
+if NEW_JUSTIFICATION or not justificated_outpath.exists():
+    dfj = justify_dataframe(dataframe, start_index=START_INDEX, num_rows=NUM_ROWS, llm_model=LLM_MODEL)
+else:
+    print(f"Loading existing justified dataframe from {justificated_outpath}...")
+    dfj = pd.read_csv(justificated_outpath)
+
+# Save the justified dataframe to a CSV file
+dfj.to_csv(justificated_outpath, index=False)
+print(f"Justified dataframe saved to {justificated_outpath}")
+
+# --------------------------------------------- FINAL DATAFRAME ------------------------------------------- #
+justified_rows = dfj.loc[
+    dfj["Justification"].notna()
+    & dfj["Justification"].astype(str).str.strip().ne("")
+].copy()
+
+
+
+
+true_labels_dataframe = pd.DataFrame({
+    "Frase": claims,
+    "True Label": true_labels,
+})
+true_labels_dataframe = true_labels_dataframe.drop_duplicates(subset="Frase", keep="first")
+# true_labels_dataframe["True Label"] = (
+#     true_labels_dataframe["True Label"].astype("string").str.strip().str.upper()
+# )
+#
+# label_counts = true_labels_dataframe.groupby("Frase")["True Label"].nunique()
+# conflicting_claims = label_counts[label_counts > 1].index.tolist()
+# if conflicting_claims:
+#     raise ValueError(f"Claim con label discordanti: {conflicting_claims[:10]}")
+#
+# true_labels_dataframe = true_labels_dataframe.drop_duplicates(subset="Frase")
+
+
+
+
+
+
+source_dataframe = dataframe.merge(true_labels_dataframe, on="Frase", how="left", validate="one_to_one")
+final_dataframe = source_dataframe.merge(justified_rows, left_on="Frase", right_on="Claim", how="inner", validate="one_to_one")
+
+if final_dataframe["True Label"].isna().any():
+    missing = final_dataframe["True Label"].isna().sum()
+    print(f"Removing {missing} rows with missing 'True Label'.")
+    final_dataframe = final_dataframe.dropna(subset=["True Label"]).copy()
+
+final_dataframe["True Label"] = (
+    final_dataframe["True Label"].astype("string").str.strip().str.lower()
+)
+
+final_dataframe = final_dataframe.rename(columns={
+    "Predicted label": "Predicted Label",
+    "Sentences Concatenate": "Sentence_concatenate",
+})[[
+    "Claim",
+    "True Label",
+    "Predicted Label",
+    "Sentence_concatenate",
+    "Justification",
+]]
+
+final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
+
+# -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
+results = []
+with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
+    for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
+        validity = generate_justification(row, classes=["True", "False", "NEI"])
+        output_string = f"row {idx}: {validity}"
+        results.append(output_string)
+        file.write(output_string + "\n")
+
+# SALVA I RISULTATI IN UN FILE CSV
+def parse_line(line):
+    sequence_match = re.search(r"'sequence': '(.*?)'", line)
+    label_match = re.search(r"'labels': \['(.*?)', '(.*?)'\]", line)
+
+    sequence = sequence_match.group(1) if sequence_match else ''
+    label = label_match.group(1) if label_match else ''
+
+    return sequence, label #, true_label
+
+data = []
+with open(f"{DATA_PATH / final_result_name}.txt", 'r', encoding='utf-8') as infile:
+    for line in infile:
+        sequence, label = parse_line(line)
+        true_label = final_dataframe.loc[final_dataframe['Claim'] == sequence, 'True Label'].values[0] if not final_dataframe.loc[final_dataframe['Claim'] == sequence].empty else 'NEI'
+        data.append([sequence, label, true_label])
+print(f"Risultati zero-shot salvati in {str(DATA_PATH)}/{final_result_name}.csv")
+
+# Crea un DataFrame
+df = pd.DataFrame(data, columns=['sequence', 'label', 'True Label'])
+df.to_csv(DATA_PATH / f"{final_result_name}.csv", index=False)
+
+# -------------------------------------------- METRICS ------------------------------------------- #
+df["label"] = df["label"].astype("string").str.strip().str.lower()
+df["True Label"] = df["True Label"].astype("string").str.strip().str.lower()
+eval_df = df[
+    df["True Label"].isin(["true", "false", "nei"])
+    & df["label"].isin(["true", "false", "nei"])
+]
+if eval_df.empty:
+    raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
+
+precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
+recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
+f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
+
+print(f"Precision: {precision:.4f}")
+print(f"Recall: {recall:.4f}")
+print(f"F1 Score: {f1:.4f}")

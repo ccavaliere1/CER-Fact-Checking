@@ -30,7 +30,7 @@ inverted_index = load_bm25_index()
 
 # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
 if not healthFC_path.exists():
-    print(f"Nessun file '{healthFC_path}' trovato su disco.\nPROCEDO A CREARE L'INDICE BM25 E A SALVARLO SU DISCO...")
+    print(f"Nessun file '{healthFC_path}' trovato su disco.\nCreo il file...")
     start_BM25_retrieval(inverted_index, claims, output_filename="HealthFC")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
@@ -84,7 +84,7 @@ final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", inde
 results = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["True", "False", "NEI"])
+        validity = generate_justification(row, classes=["True", "NEI", "False"])
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")
@@ -115,11 +115,11 @@ df.to_csv(DATA_PATH / f"{final_result_name}.csv", index=False)
 df["label"] = df["label"].astype("string").str.strip().str.lower()
 df["True Label"] = df["True Label"].astype("string").str.strip().str.lower()
 eval_df = df[
-    df["True Label"].isin(["true", "false", "nei"])
-    & df["label"].isin(["true", "false", "nei"])
+    df["True Label"].isin(["true", "nei", "false"])
+    & df["label"].isin(["true", "nei", "false"])
 ]
 if eval_df.empty:
-    raise ValueError("No valid yes/no label pairs available to compute metrics.")
+    raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
 precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
