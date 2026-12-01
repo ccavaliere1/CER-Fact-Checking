@@ -1,7 +1,43 @@
 ﻿import re
+import time
+import threading
+from collections import deque
+
 import pandas as pd
 from tqdm import tqdm
 from PolibaCER.Replica.FactCheck.Reasoning import get_completion
+
+_GEMINI_REQUEST_LIMIT = 13
+_GEMINI_REQUEST_WINDOW_SECONDS = 60
+_gemini_request_times = deque()
+_gemini_rate_limit_lock = threading.Lock()
+
+
+def _get_completion_with_rate_limit(prompt_template, model, max_tokens):
+    if model != "gemini-3.5-flash-lite":
+        return get_completion(prompt_template, model=model, max_tokens=max_tokens)
+
+    with _gemini_rate_limit_lock:
+        while True:
+            now = time.monotonic()
+            while (
+                _gemini_request_times
+                and now - _gemini_request_times[0] >= _GEMINI_REQUEST_WINDOW_SECONDS
+            ):
+                _gemini_request_times.popleft()
+
+            if len(_gemini_request_times) < _GEMINI_REQUEST_LIMIT:
+                _gemini_request_times.append(now)
+                break
+
+            time.sleep(
+                _gemini_request_times[0]
+                + _GEMINI_REQUEST_WINDOW_SECONDS
+                - now
+            )
+
+        return get_completion(prompt_template, model=model, max_tokens=max_tokens)
+
 
 # -------------------------------------------- LLM RETRIVER_MODEL SETUP ------------------------------------------- #
 def add_to_dataframe(df, query, Risposta):
@@ -48,7 +84,13 @@ def justify_dataframe(dataframe, start_index=1, num_rows=2, llm_model="bartowski
 
         '''
 
-        responses = get_completion(prompt_template, model=llm_model, max_tokens=400)
+
+
+
+
+        responses = _get_completion_with_rate_limit(
+            prompt_template, model=llm_model, max_tokens=400
+        )
         Risposta = ''.join([str(r) for r in responses])
 
         try:
