@@ -12,9 +12,14 @@ from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
 final_result_name = "BioASQ_ZS_final_results"
-LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+justificated_outpath = DATA_PATH / "BioASQ_justified_results.csv"
+# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+# LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
+# LLM_MODEL = "gemma-4-31b-it"
+LLM_MODEL = "gemini-3.5-flash-lite"
 START_INDEX = 0
-NUM_ROWS = 744
+NUM_ROWS = 10 #744
+NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 bioasq_data = get_bioasq_data()
@@ -32,10 +37,24 @@ if not bioASQ_path.exists():
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(bioASQ_path)
 print("Dataframe loaded successfully. Starting justification process...")
-dfj = justify_dataframe(dataframe, start_index=START_INDEX, num_rows=NUM_ROWS, llm_model=LLM_MODEL)
+
+
+if NEW_JUSTIFICATION or not justificated_outpath.exists():
+    dfj = justify_dataframe(dataframe, start_index=START_INDEX, num_rows=NUM_ROWS, llm_model=LLM_MODEL)
+else:
+    print(f"Loading existing justified dataframe from {justificated_outpath}...")
+    dfj = pd.read_csv(justificated_outpath)
+
+# pulire il dataframe da righe con valori inutilizzabili
+dfj = dfj.dropna(subset=["Predicted label"])
+dfj = dfj[
+    ~dfj["Predicted label"].astype("string")
+    .str.strip()
+    .str.lower()
+    .isin(["", "nan", "none", "<na>"])
+]
 
 # Save the justified dataframe to a CSV file
-justificated_outpath = DATA_PATH / "BioASQ_justified_results.csv"
 dfj.to_csv(justificated_outpath, index=False)
 print(f"Justified dataframe saved to {justificated_outpath}")
 
@@ -117,10 +136,16 @@ eval_df = df[
 if eval_df.empty:
     raise ValueError("No valid yes/no label pairs available to compute metrics.")
 
+precision_per_class = precision_score(eval_df['True Label'], eval_df['label'], labels=["yes", "no"], average=None)
 precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
 f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
+f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["yes", "no"], average=None)
 
+print("--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------")
+print(f"Precision per class: {precision_per_class}")
 print(f"Precision: {precision:.4f}")
 print(f"Recall: {recall:.4f}")
 print(f"F1 Score: {f1:.4f}")
+print(f"F1 per class: {f1_per_class}")
+print("--------------------------------------------------------------------------------------------------------------")

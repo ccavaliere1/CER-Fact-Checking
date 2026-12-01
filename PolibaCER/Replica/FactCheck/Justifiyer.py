@@ -39,7 +39,7 @@ def justify_dataframe(dataframe, start_index=1, num_rows=2, llm_model="bartowski
         to answer, use max 200 word
 
         with the answer, gives a line like: "Label:". Always put Label as first. After Label, give the justification
-        Label can be yes, no, NEI, where yes: claim is true. no: claim is false. NEI: not enough information.
+        Label can be True, False, NEI, where True: claim is true. False: claim is false. NEI: not enough information.
         <<SYS>>
 
         """CONTEXT:/n/n {results}/n

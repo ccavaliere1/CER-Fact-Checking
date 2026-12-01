@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np  # Importare NumPy
 from datasets import Dataset, DatasetDict
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, TrainingArguments, Trainer
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import f1_score, precision_score, recall_score
 
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data"

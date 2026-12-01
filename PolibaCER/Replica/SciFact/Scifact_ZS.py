@@ -12,16 +12,31 @@ DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 scifact_path = DATA_PATH / "Scifact_k20_sentences.csv"
 final_result_name = "Scifact_ZS_final_results"
 justificated_outpath = DATA_PATH / "Scifact_justified_results.csv"
-LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+# LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
+# LLM_MODEL = "gemma-4-31b-it"
+LLM_MODEL = "gemini-3.5-flash-lite"
 START_INDEX = 0
-NUM_ROWS = 300
-
-NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
+NUM_ROWS = 350
+NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 train_data, val_data, test_data = get_scifact_data()
-claims = val_data["claims"]
-true_labels = val_data["labels"]
+claims = train_data["claims"]
+true_labels = train_data["labels"]
+
+label_mapping = {
+    "SUPPORT": "True",
+    "CONTRADICT": "False",
+    "NEI": "NEI",
+}
+
+true_labels = []
+for label in train_data["labels"]:
+    normalized_label = str(label).strip().upper()
+    if normalized_label not in label_mapping:
+        raise ValueError(f"Etichetta SciFact non riconosciuta: {label!r}")
+    true_labels.append(label_mapping[normalized_label])
 
 # -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
 dr_results = load_dense_retrive_results("SciFact")
@@ -41,6 +56,15 @@ else:
     print(f"Loading existing justified dataframe from {justificated_outpath}...")
     dfj = pd.read_csv(justificated_outpath)
 
+# pulire il dataframe da righe con valori inutilizzabili
+dfj = dfj.dropna(subset=["Predicted label"])
+dfj = dfj[
+    ~dfj["Predicted label"].astype("string")
+    .str.strip()
+    .str.lower()
+    .isin(["", "nan", "none", "<na>"])
+]
+
 # Save the justified dataframe to a CSV file
 dfj.to_csv(justificated_outpath, index=False)
 print(f"Justified dataframe saved to {justificated_outpath}")
@@ -52,28 +76,11 @@ justified_rows = dfj.loc[
 ].copy()
 
 
-
-
 true_labels_dataframe = pd.DataFrame({
     "Frase": claims,
     "True Label": true_labels,
 })
 true_labels_dataframe = true_labels_dataframe.drop_duplicates(subset="Frase", keep="first")
-# true_labels_dataframe["True Label"] = (
-#     true_labels_dataframe["True Label"].astype("string").str.strip().str.upper()
-# )
-#
-# label_counts = true_labels_dataframe.groupby("Frase")["True Label"].nunique()
-# conflicting_claims = label_counts[label_counts > 1].index.tolist()
-# if conflicting_claims:
-#     raise ValueError(f"Claim con label discordanti: {conflicting_claims[:10]}")
-#
-# true_labels_dataframe = true_labels_dataframe.drop_duplicates(subset="Frase")
-
-
-
-
-
 
 source_dataframe = dataframe.merge(true_labels_dataframe, on="Frase", how="left", validate="one_to_one")
 final_dataframe = source_dataframe.merge(justified_rows, left_on="Frase", right_on="Claim", how="inner", validate="one_to_one")
@@ -83,9 +90,9 @@ if final_dataframe["True Label"].isna().any():
     print(f"Removing {missing} rows with missing 'True Label'.")
     final_dataframe = final_dataframe.dropna(subset=["True Label"]).copy()
 
-final_dataframe["True Label"] = (
-    final_dataframe["True Label"].astype("string").str.strip().str.lower()
-)
+# final_dataframe["True Label"] = (
+#     final_dataframe["True Label"].astype("string").str.strip().str.capitalize()
+# )
 
 final_dataframe = final_dataframe.rename(columns={
     "Predicted label": "Predicted Label",
@@ -99,6 +106,22 @@ final_dataframe = final_dataframe.rename(columns={
 ]]
 
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
+
+# -------------------------------------------- JUSTIFICATION METRICS ------------------------------------------- #
+precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+
+print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
+print(f"Precision per class: {precision_for_class}")
+print(f"Precision: {precision:.4f}")
+print(f"Recall: {recall:.4f}")
+print(f"F1 Score: {f1:.4f}")
+print(f"F1 per class: {f1_for_class}")
+print("--------------------------------------------------------------------------------------------------------------")
+
 
 # -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
 results = []
@@ -141,10 +164,16 @@ eval_df = df[
 if eval_df.empty:
     raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
-precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
+precision_per_class = precision_score(eval_df["True Label"], eval_df["label"], labels=["true", "false", "nei"], average=None, zero_division=0)
+precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro", zero_division=0)
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
 f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
+f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["true", "false", "nei"], average=None)
 
+print("--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------")
+print(f"Precision per class: {precision_per_class}")
 print(f"Precision: {precision:.4f}")
 print(f"Recall: {recall:.4f}")
 print(f"F1 Score: {f1:.4f}")
+print(f"F1 per class: {f1_per_class}")
+print("--------------------------------------------------------------------------------------------------------------")
