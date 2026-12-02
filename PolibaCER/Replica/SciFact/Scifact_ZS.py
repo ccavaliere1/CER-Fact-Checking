@@ -11,14 +11,14 @@ from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 scifact_path = DATA_PATH / "Scifact_k20_sentences.csv"
 final_result_name = "Scifact_ZS_final_results"
-justificated_outpath = DATA_PATH / "Scifact_justified_results.csv"
+justificated_outpath = DATA_PATH / "Scifact_justified_results_760.csv"
 # LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
 LLM_MODEL = "gemini-3.5-flash-lite"
 START_INDEX = 0
-NUM_ROWS = 350
-NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
+NUM_ROWS = 760
+NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 train_data, val_data, test_data = get_scifact_data()

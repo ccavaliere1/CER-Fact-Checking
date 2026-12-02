@@ -55,7 +55,7 @@ def add_to_dataframe(df, query, Risposta):
 
 # -------------------------------------------- JUSTIFICATION ------------------------------------------- #
 
-def justify_dataframe(dataframe, start_index=1, num_rows=2, llm_model="bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"):
+def justify_dataframe(dataframe, start_index=0, num_rows=2, llm_model="bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"):
 
     for index in tqdm(range(start_index, start_index + num_rows), desc="Justifying claims", unit="claim"):
         query = dataframe.loc[index, 'Frase']
@@ -88,9 +88,7 @@ def justify_dataframe(dataframe, start_index=1, num_rows=2, llm_model="bartowski
 
 
 
-        responses = _get_completion_with_rate_limit(
-            prompt_template, model=llm_model, max_tokens=400
-        )
+        responses = _get_completion_with_rate_limit(prompt_template, model=llm_model, max_tokens=400)
         Risposta = ''.join([str(r) for r in responses])
 
         try:

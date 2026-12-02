@@ -3,10 +3,10 @@ import pandas as pd
 
 
 def get_scifact_data():
-    DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "TrainDS"
+    DATA_PATH = Path(__file__).resolve().parents[1] / "data"
 
     scifact_train = pd.read_csv(f"{DATA_PATH}/scifact_claims_train.csv")
-    scifact_val = pd.read_csv(f"{DATA_PATH}/scifact_claims_validation.csv")
+    scifact_val = pd.read_csv(f"{DATA_PATH}/scifact_claims_val.csv")
     scifact_test = pd.read_csv(f"{DATA_PATH}/scifact_claims_test.csv")
 
 

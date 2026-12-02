@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 from collections import defaultdict
 from pathlib import Path
 import pandas as pd
@@ -8,19 +8,18 @@ from sentence_transformers import SentenceTransformer, util
 from nltk.tokenize import sent_tokenize
 import torch
 from torch.utils.data import DataLoader
-import logging
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data"
 sentence_model = SentenceTransformer('copenlu/spiced')
 start_idx = 0  # start
-end_idx = 1048  # end
+end_idx = 1261  # end
 
 def load_dense_retrive_results(output_filename):
     DF_DATA_PATH = Path(__file__).resolve().parents[1] / output_filename / "data" / "Results"
 
     # File paths
     corpus_path = DATA_PATH / "scifact_corpus.csv"
-    questions_path = DATA_PATH / "TrainDs" / "scifact_claims_train.csv"
+    questions_path = DATA_PATH / "scifact_claims_train.csv"
     output_path = DF_DATA_PATH / f"{output_filename}_retrieval_results_dense.csv"
 
 

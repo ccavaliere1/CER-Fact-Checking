@@ -73,6 +73,7 @@ def get_completion(prompt_template, model, max_tokens=50):
 
         def standard_response():
             print("Risposta predefinita trasmessa")
+
             return (
                 "Label: NaN\n"
                 "Justification: Impossibile ottenere una risposta dal modello."
@@ -80,8 +81,8 @@ def get_completion(prompt_template, model, max_tokens=50):
 
         answer = ""
         max_attempts = 10
-        base_backoff = 2
-        max_backoff = 30
+        base_backoff = 15
+        max_backoff = 60
         start_time = time.perf_counter()
         for attempt in range(max_attempts):
             try:

@@ -39,7 +39,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 def preprocess_function(examples):
     # Concatenare Claim e Justification e mappare le etichette
     texts = [claim + " " + justification for claim, justification in zip(examples['Claim'], examples['Justification'])]
-    labels = [1 if label == 'yes' else 0 for label in examples['True Label']]
+    labels = [0 if label == 'True' else 1 if label == 'NEI' else 2 for label in examples['True Label']]
     encodings = tokenizer(texts, padding="max_length", truncation=True)
     encodings['labels'] = labels
     return encodings
@@ -47,7 +47,7 @@ def preprocess_function(examples):
 encoded_dataset = dataset.map(preprocess_function, batched=True)
 
 # Configurare il modello
-model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3, ignore_mismatched_sizes=True)
 
 # Definire gli argomenti di training
 training_args = TrainingArguments(

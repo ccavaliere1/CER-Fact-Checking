@@ -2,8 +2,7 @@
 import pandas as pd
 
 file_path = Path(
-    r"C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval"
-    r"\CER-Fact-Checking\PolibaCER\Replica\SciFact\data\TrainDS\scifact_claims_validation_woNEI.csv"
+    r"/PolibaCER/Replica/SciFact/data/TrainDS/scifact_claims_val_woNEI.csv"
 )
 
 
