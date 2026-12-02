@@ -1,0 +1,23 @@
+﻿
+100%|██████████| 1/1 [00:00<00:00,  5.14ba/s]
+100%|██████████| 1/1 [00:00<00:00, 13.73ba/s]
+100%|██████████| 1/1 [00:00<00:00, 17.09ba/s]
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at MoritzLaurer/deberta-v3-large-zeroshot-v1.1-all-33 and are newly initialized because the shapes did not match:
+- classifier.bias: found shape torch.Size([2]) in the checkpoint and torch.Size([3]) in the model instantiated
+- classifier.weight: found shape torch.Size([2, 1024]) in the checkpoint and torch.Size([3, 1024]) in the model instantiated
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+100%|██████████| 76/76 [00:08<00:00,  8.90it/s]
+{'eval_loss': 0.7442997097969055, 'eval_precision': 0.8239393939393939, 'eval_recall': 0.6191678691678691, 'eval_f1': 0.6163022449778776, 'eval_runtime': 8.5947, 'eval_samples_per_second': 17.685, 'eval_steps_per_second': 8.843, 'epoch': 0.98}
+100%|██████████| 76/76 [00:08<00:00,  9.20it/s]
+{'eval_loss': 0.622675895690918, 'eval_precision': 0.8077350427350427, 'eval_recall': 0.7471741221741222, 'eval_f1': 0.7607815602935486, 'eval_runtime': 8.4587, 'eval_samples_per_second': 17.97, 'eval_steps_per_second': 8.985, 'epoch': 2.0}
+100%|██████████| 84/84 [15:17<00:00, 10.57s/it]
+100%|██████████| 76/76 [00:08<00:00,  9.11it/s]
+{'eval_loss': 0.6434213519096375, 'eval_precision': 0.7484491315136476, 'eval_recall': 0.7142857142857143, 'eval_f1': 0.7268097928436911, 'eval_runtime': 8.4795, 'eval_samples_per_second': 17.925, 'eval_steps_per_second': 8.963, 'epoch': 2.95}
+
+{'train_runtime': 924.243, 'train_samples_per_second': 1.48, 'train_steps_per_second': 0.091, 'train_loss': 0.6398372196015858, 'epoch': 2.95}
+100%|██████████| 84/84 [15:24<00:00, 11.00s/it]
+100%|██████████| 76/76 [00:08<00:00,  9.32it/s]
+Test set evaluation metrics: {'eval_loss': 0.6965436339378357, 'eval_precision': 0.7900642850815585, 'eval_recall': 0.7607623857623859, 'eval_f1': 0.7682002228523017, 'eval_runtime': 8.2592, 'eval_samples_per_second': 18.404, 'eval_steps_per_second': 9.202, 'epoch': 2.95}
+
+
+F1 FINALE: 0.7682

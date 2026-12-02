@@ -1,0 +1,37 @@
+﻿CON GEMINI 3.5 FLASH LITE - 332 casi
+
+--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------
+Precision per class: [0.92708333 0.765625   0.65697674]
+Precision: 0.7832
+Recall: 0.7444
+F1 Score: 0.7497
+F1 per class: [0.78070175 0.71014493 0.75838926]
+--------------------------------------------------------------------------------------------------------------
+Classifying claims: 100%|██████████| 332/332 [13:57<00:00,  2.52s/claim]
+Risultati zero-shot salvati in C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\SciFact\data\Results/Scifact_ZS_final_results.csv
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.64556962 0.4796748  0.64705882]
+Precision: 0.5908
+Recall: 0.6221
+F1 Score: 0.5597
+F1 per class: [0.71328671 0.60512821 0.36065574]
+--------------------------------------------------------------------------------------------------------------
+
+
+CON GEMINI 3.5 FLASH LITE - 760 casi
+--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------
+Precision per class: [0.91416309 0.75324675 0.64343164]
+Precision: 0.7703
+Recall: 0.7465
+F1 Score: 0.7468
+F1 per class: [0.77454545 0.72955975 0.73619632]
+--------------------------------------------------------------------------------------------------------------
+Classifying claims: 100%|██████████| 760/760 [32:08<00:00,  2.54s/claim]
+Risultati zero-shot salvati in C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\SciFact\data\Results/Scifact_ZS_final_results.csv
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.67029973 0.46453901 0.62162162]
+Precision: 0.5855
+Recall: 0.6153
+F1 Score: 0.5544
+F1 per class: [0.7267356  0.59142212 0.345     ]
+--------------------------------------------------------------------------------------------------------------
