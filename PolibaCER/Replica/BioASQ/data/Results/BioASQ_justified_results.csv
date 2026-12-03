@@ -1,2 +1,0 @@
-Claim,Predicted label,Justification
-Are long non coding RNAs spliced?,True,"Long non-coding RNAs (lncRNAs) undergo splicing. Evidence indicates the existence of spliced lncRNAs, such as 116HG, which comprises spliced exons. Additionally, trans-spliced lncRNAs have been identified as regulators of various biological processes, including the maintenance of human pluripotency. Structurally, most lncRNAs are flanked by canonical splice sites, a characteristic similar to that of messenger RNAs (mRNAs)."

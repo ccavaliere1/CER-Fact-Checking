@@ -6,23 +6,26 @@ from sklearn.metrics import precision_score, recall_score, f1_score
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.BioASQ.DataCreator.DatasetMaker import get_bioasq_data
+from PolibaCER.Replica.BioASQ.data.Results.failed_extractor import get_failed_bioasq_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
 from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
 final_result_name = "BioASQ_ZS_final_results"
-justificated_outpath = DATA_PATH / "BioASQ_justified_results.csv"
+justificated_outpath = DATA_PATH / "BioASQ_justified_results_741.csv"
 # LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
 LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "ERROR-TEST"
 START_INDEX = 0
-NUM_ROWS = 10 #744
-NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
+NUM_ROWS = 741
+NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 bioasq_data = get_bioasq_data()
+# bioasq_data = get_failed_bioasq_data()
 claims = bioasq_data["claims"]
 true_labels = bioasq_data["labels"]
 
@@ -46,14 +49,15 @@ else:
     dfj = pd.read_csv(justificated_outpath)
 
 # pulire il dataframe da righe con valori inutilizzabili
-dfj = dfj.dropna(subset=["Predicted label"])
-dfj = dfj[
-    ~dfj["Predicted label"].astype("string")
-    .str.strip()
-    .str.lower()
-    .isin(["", "nan", "none", "<na>"])
-]
+# Separare e salvare le righe con etichetta predetta mancante o non valida
+predicted_labels = dfj["Predicted label"].astype("string").str.strip().str.lower()
+failed_mask = predicted_labels.isna() | predicted_labels.isin(["", "nan", "none", "<na>"])
 
+failed_justification = dfj.loc[failed_mask].copy()
+failed_justification.to_csv(DATA_PATH / "failed_justification.csv", index=False)
+
+dfj = dfj.loc[~failed_mask].copy()
+dfj = dfj.drop_duplicates(subset=["Claim"], keep="first").reset_index(drop=True)
 # Save the justified dataframe to a CSV file
 dfj.to_csv(justificated_outpath, index=False)
 print(f"Justified dataframe saved to {justificated_outpath}")

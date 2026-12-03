@@ -1,2 +1,705 @@
 sequence,label,True Label
+Is the protein Papilin secreted?,no,yes
 Are long non coding RNAs spliced?,yes,yes
+Is RANKL secreted from the cells?,yes,yes
+Does metformin interfere thyroxine absorption?,no,no
+Has Denosumab (Prolia) been approved by FDA?,yes,yes
+Is the monoclonal antibody Trastuzumab (Herceptin) of potential use in the treatment of prostate cancer?,yes,yes
+Are transcription and splicing connected?,yes,yes
+Is Alu hypomethylation associated with breast cancer?,no,yes
+Proteomic analyses need prior knowledge of the organism complete genome. Is the complete genome of the bacteria of the genus Arthrobacter available?,no,yes
+Do mutations of AKT1 occur in meningiomas?,yes,yes
+Does physical activity influence gut hormones?,yes,yes
+Is irritable bowel syndrome more common in women with endometriosis?,yes,yes
+Does BNP increase after intensive exercise in athletes?,yes,yes
+Are there web based self management strategies for chronic pain ?,yes,yes
+Is Weaver syndrome similar to Sotos?,yes,yes
+Are ultraconserved elements often transcribed?,yes,yes
+Is peripheral neuroepithelioma related to Ewing sarcoma?,yes,yes
+Is c-met involved in the activation of the Akt pathway?,yes,yes
+Is pregnancy an additional risk during during H1N1 infection?,yes,yes
+Are long non coding RNAs as conserved in sequence as protein coding genes?,no,no
+Is TENS machine effective in pain?,yes,yes
+Is there any algorithm for enhancer identification from chromatin state?,no,yes
+Are transcribed ultraconserved regions involved in cancer?,yes,yes
+Do patients with Pendred syndrome present congenital deafness?,yes,yes
+Is CD56 useful in Ewing sarcoma prognosis?,no,yes
+Are there any urine biomarkers for chronic kidney disease?,yes,yes
+Is valproic acid effective for glioblastoma treatment?,no,yes
+Can Levoxyl (levothyroxine sodium) cause insomnia?,no,yes
+Is fatigue prevalent in patients receiving treatment for glioblastoma?,yes,yes
+Have Quantitative Trait Loci affecting splicing (splicing QTLs) been linked to disease?,yes,yes
+Does the CTCF protein co-localize with cohesin?,yes,yes
+Are stress granules involved in the pathogenesis of Amyotrophic Lateral Sclerosis?,yes,yes
+Does TGF-beta play a role in cardiac regeneration after myocardial infarction?,yes,yes
+Is DITPA a thyroid hormone analog utilized in experimental and clinical studies,no,yes
+Is amantadine effective for treatment of disorders conciousness?,yes,yes
+Is GAGA associated with nucleosome-free regions (NFR)?,yes,yes
+Is amiodarone a class I anti-arrhythmic drug?,no,no
+Is SLC22A3 expressed in the brain?,no,yes
+Has the protein TIEG1 been associated with apoptosis?,no,yes
+Is PTEN involved in follicular thyroid carcinoma?,yes,yes
+Does strenuous physical activity affect thyroid hormone metabolism?,no,yes
+Is the gene MAOA epigenetically modified by methylation?,yes,yes
+Is glycyl-tRNA synthetase gene involved in the development of Charcot-Marie-Tooth disease?,yes,yes
+Is there any software for automated analysis of FISH images?,yes,yes
+Is there an increased risk for cancer in Dyskeratosis Congenita?,yes,yes
+Does MicroRNA-21 (miR-21) contribute to cardiovascular disease?,yes,yes
+Are there any statistical methods for normalizing and identifying differential regions in histone modification ChIP-seq data?,yes,yes
+Is CD84 genetically associated with arthritis?,no,yes
+Are there any specific antidotes for rivaroxaban?,yes,no
+Is cytisine superior to nicotine replacement therapy for smoking cessation?,no,yes
+Is the abnormal dosage of ultraconserved elements disfavored in cancer cells?,no,no
+Are proteasome inhibitors good candidates for treatment of leukemia and solid tumors?,yes,yes
+Is there any link between CTF4 and CTF18 during sister chromatid cohesion?,yes,yes
+Are thyroid hormone receptor alpha1 mutations implicated in thyroid hormone resistance syndrome?,yes,yes
+Does administration of triiodothyronine improve outcome following coronary artery bypass grafting?,no,no
+Is long QT syndrome a cause for sudden cardiac death in athletes?,yes,yes
+Is protein M3/6 a dual specificity phosphatase?,yes,yes
+Are there focused databases from which you can retrieve gene expression data on renal disease?,yes,yes
+Are there any DNMT3 proteins present in plants?,yes,yes
+Has vitamin D has been shown to reduce incidence of falls in older people in clinical trials?,yes,yes
+Has depression been shown to be a predictor of frailty?,yes,yes
+Is there any association between Jarid2 and miR-155 in Th17 cells?,no,yes
+Is it safe to take isotretinoin during pregnancy?,no,no
+Can DNA intercalators function as topoisomerase inhibitors?,yes,yes
+Do orphan and gene related CpG islands follow power-law-like distributions?,no,yes
+Can valproic acid act as an activator of AMPK?,no,yes
+Is the Drosophila Translational Control Element (TCE) involved in spermatogenesis?,yes,yes
+Is low T3 syndrome a prognostic marker in patients with renal insufficiency?,no,yes
+Does burning mouth syndrome preferentially affect post-mepopausal women?,yes,yes
+Can life style changes reduce oxidative stress,no,yes
+Is oxidative stress affected by FOXO expression?,yes,yes
+Is the Dictyostelium discoideum proteome known?,no,yes
+Is single-cell analysis (SCA) possible in proteomics?,yes,no
+Is shotgun lipidomics the direct infusion of a lipid sample into a mass spectrometer?,yes,yes
+Is apixaban effective for treatment of acute venous thromboembolism?,yes,yes
+Is the tricarboxylic acid (TCA) cycle affected in inflammation?,yes,yes
+Are reduced-nicotine cigarettes effective for smoking cessation?,yes,yes
+Is the Wnt protein modified by notum?,no,yes
+Is ospemifene effective for treatment of dyspareunia?,yes,yes
+Is pregabalin effective for treatment of patients with restless leg syndrome?,yes,yes
+Can zinc finger nucleases be used to combat disease?,yes,yes
+Is RET the major gene involved in Hirschsprung disease?,yes,yes
+is intense physical activity associated with longevity ?,yes,yes
+Are cyclophilins proteins that bind to prolines?,yes,yes
+Can a given genotype exhibit opposite fitness effects (beneficial and detrimental) within the same environment?,no,yes
+Is alternative splicing of apoptotic genes playing a role in the response to DNA or mitochondrial damage?,yes,yes
+Is nucleosome eviction ATP-dependent?,no,yes
+,yes,NEI
+Have mutations in the Polycomb group been found in human diseases?,yes,yes
+Is microRNA(miRNA) 29 involved in post-ischemic cardiac remodeling?,no,yes
+Is exonuclease Xrn1 a component of the P-bodies?,yes,yes
+Can sorafenib activate AMPK?,yes,yes
+Is Vortioxetine effective for treatment of depression?,yes,yes
+Is exome sequencing efficient for the detection of germline mutations?,yes,yes
+Are circRNAs associated with diseases and traits?,yes,yes
+Could the Menzerath-Altmann law be proved mathematically trivial in genomes?,no,yes
+,no,NEI
+Are there any functional differences between Mfd and its human Cocaine syndrome protein B (CSB) homolog?,yes,yes
+Is the yeast Μac1 transcription factor induced upon copper deficiency?,yes,yes
+Have thyronamines  effects on fat tissue?,no,no
+Is there a package in R/bioconductor for classification of alternative splicing?,no,yes
+Is alemtuzumab effective for remission induction in patients diagnosed with T-cell prolymphocytic leukemia?,yes,yes
+Is there an association between TERT promoter mutation and survival of glioblastoma patients?,yes,yes
+,no,NEI
+Is intense physical activity associated with longevity?,yes,yes
+Is desmin an intermediate filament protein involved in Dilated Cardiomyopathy (DCM)?,no,yes
+Is lambrolizumab effective for treatment of patients with melanoma ?,no,yes
+Is cadasil syndrome a hereditary disease?,yes,yes
+Is nintedanib effective for Idiopathic Pulmonary Fibrosis?,yes,yes
+Is pesticide exposure associated with polyneuropathy?,yes,yes
+Is there an association between borna virus and brain tumor?,no,no
+Does PU.1 (SPI1) affect NF-kB binding?,no,yes
+Does the majority of the mitochondrial genomes abide to the second parity rule (PR2)?,no,no
+Is there an association between bruxism and reflux?,yes,yes
+Is paroxetine effective for treatment of premenstrual dysphoric disorder?,yes,yes
+Is endostatin a proangiogenic factor?,no,no
+Can botulism poisoning of a pregnant woman harm her fetus?,no,no
+Does a linker histone exist in the yeast genome?,yes,yes
+Can protein coding exons originate from ALU sequences?,yes,yes
+Is there evidence that tomato juice lowers cholesterol levels?,yes,yes
+Are there transposon-free regions in mammalian genomes?,no,yes
+Are messenger RNA molecules epigenetically methylated?,yes,yes
+Have gnotobiotic animal models been used for the study of bowel disease?,yes,yes
+Is it possible to detect survivin protein expression in normal human adult tissues?,yes,no
+Is progesterone effective for treatment of patients with traumatic brain injury based on clinical trial data?,yes,no
+Is there a role for the cylindromatosis tumor suppressor (CYLD) in lung cancer?,no,yes
+"Can we detect DNA strand asymmetries using dinucleotide relative abundance ""genomic signatures""?",no,no
+Is there any relationship between histone ubiquitylation and splicing?,yes,yes
+Can SUMO affect calcium homeostasis?,no,yes
+Have mutations in the GARS gene been identified to cause Charcot-Marie-Tooth Disease Type 2D (CMT2D)?,yes,yes
+Does melanoma  occur in people of African origin ?,yes,yes
+Are people with blood group O protected against severe Malaria?,yes,yes
+Is there a crystal structure of the full-length of the flaviviridae NS5(Methyltransferase - RNA depended RNA Polymerase) ?,yes,yes
+Can venlafaxine block NET and SERT?,yes,yes
+Can vitamin B1 deficiency cause encephalopathy?,yes,yes
+Are epigenetic modifications implicated in cardiovascular development and disease?,yes,yes
+Can exosomes be detected in urine?,yes,yes
+Is Kanzaki disease associated with deficiency in alpha-N-acetylgalactosaminidase?,no,yes
+Is Mycobacterium avium less susceptible to antibiotics than Mycobacterium tuberculosis?,no,yes
+Are there conserved noncoding elements identified between genomes of human and teleosts?,yes,yes
+Does cortical spreading depression appear in ischemic penumbra following ischemic stroke?,yes,yes
+Is phospholamban a regulatory/inhibitory protein of the Ca ATPase SERCA?,yes,yes
+Is Alpers disease inherited in an autosomal recessive mode?,no,yes
+Is vemurafenib effective for hairy-cell leukemia?,no,yes
+Is there an association between TERT promoter mutation and survival of glioma patients?,yes,yes
+Is stop codon bypass possible?,yes,yes
+Is the protein β1-integrin recycled?,yes,yes
+Are BBS mutations involved in syndromic Hirschsprung disease?,no,yes
+Is there any software for automated analysis of immuno-histochemistry images?,yes,yes
+Is TALEN being used on stem cells?,yes,yes
+Is there an association between bruxism and reflux,yes,yes
+Can a peptide aptamer be used as protein inhibitor?,yes,yes
+Are integrins part of the extracellular matrix?,no,yes
+Is Calcium homeostasis important in cardiac physiology and pathophysiology?,yes,yes
+Is the gene DUX4 epigenetically regulated in somatic cells?,yes,yes
+Have hESC been tested for the treatment of age-related macular degeneration?,yes,yes
+Does d-tubocurarine (d-TC) induces irreversible inhibition of nicotinic acetylcholine receptor (nAChR) at the neuromuscular junction?,no,no
+Is zyxin a focal adhesion protein?,yes,yes
+Could DNA (cytosine-5-)-methyltransferases serve as tumour markers?,no,yes
+Is phospholamban phosphorylated by Protein kinase A?,yes,yes
+Are there telemedicine applications for chronic pain management?,yes,yes
+Is paramyxovirus involved in human subacute thyroiditis?,no,no
+Is there any link between the aurora B kinase and the polycomb protein ring1B?,no,yes
+Is CD99 encoded by MIC2 gene?,yes,yes
+Has the fungus Ashbya gossypii got many nuclei that share cytoplasm?,yes,yes
+Is microRNA(miRNA) 30 involved in post-ischemic cardiac remodeling?,no,yes
+Is statin use associated with improved outcomes after aneurysmal subarachnoid hemorrhage?,no,yes
+Does molindone affect body weight?,no,yes
+Is the SDHAF2 gene  encoding a protein necessary for flavination of SDHA?,yes,yes
+Could Arimidex (anastrozole) cause hot flashes?,yes,yes
+Are Alu elements transcribed?,yes,yes
+Are chromomethylases present in animal genomes?,no,no
+Is low T3 syndrome related with high BNP in cardiac patients?,yes,yes
+Is delayed enhancement documented in patients with non-ischemic dilated cardiomyopathy?,yes,yes
+Has overexpression of sirtuins been reported to increase lifespan in budding yeast (Saccharomyces cerevisiae)?,no,yes
+Does the protein mTOR regulate autophagy?,yes,yes
+,no,NEI
+Are there any urine biomarkers for bladder cancer diagnosis?,yes,yes
+Is signal transducer and activator of transcription-3 (STAT3) critical for tumor angiogenesis progression?,yes,yes
+Is sumoylation implicated in myogenesis?,yes,yes
+Is the Miller-Fisher syndrome considered to be a variant of Guillain-Barré?,yes,yes
+Is Ctf4 involved in sister chromatid cohesion establishment?,no,yes
+Are retroviruses used for gene therapy?,yes,yes
+Do lincRNAs play a role in human cancer?,yes,yes
+Is there a phylogenetic analysis for HIV?,yes,yes
+Are there randomised controlled trials on sevoflurane?,yes,yes
+Can FOXOs modulate longevity?,yes,yes
+Is there an association between FGFR3 mutation and plagiocephaly?,no,yes
+Are CD44 variants (CD44v) associated with poor prognosis of metastasis?,yes,yes
+Is Bladder training an effective method to treat  urge incontinence ?,yes,yes
+Do proton pump inhibitors affect thyroxine absorption?,no,yes
+Are there any clinical trials of the effect of evening primrose oil on postmenopausal symptoms ?,no,yes
+Is acid alpha-glucosidase the enzyme that causes Pompe disease when mutant?,yes,yes
+Is the optogenetics tool ChR2 light-sensitive?,yes,yes
+Is the Prostate- Specific Antigen (PSA) test relevant only for prostate cancer?,no,no
+Is autism one of the characteristics of Moebius syndrome?,yes,yes
+Is Sarcolipin a regulatory/inhibitory protein of the Calcium ATPase SERCA?,yes,yes
+Is the circadian clock involved in ribosome biogenesis?,no,yes
+Is rivaroxaban metabolized in kidneys?,no,yes
+Is Hirschsprung disease one of the characteristics of the Mowat-Wilson syndrome?,yes,yes
+Is PLK2 involved in alpha-synuclein phosphorylation in the nervous system?,yes,yes
+Does GC content vary markedly within a given isochore?,no,no
+Is tubulin acetylation involved in cell motility?,yes,yes
+Can PLN mutations lead to dilated cardiomyopathy?,yes,yes
+Is corpus callosum involved in the Mowat–Wilson syndrome?,yes,yes
+Can NXY-059 be used for treatment of acute ischemic stroke patients?,yes,no
+Is recommended the use of perioperative treatment with thyroid hormone therapy in patients undergoing coronary artery bypass grafting?,yes,no
+Is transcapillary  albumin escape altered in diabetic patients?,yes,yes
+Are conserved noncoding elements associated with developmental genes?,yes,yes
+Is myasthenia gravis associated with osteoporosis?,no,yes
+Does a selective sweep increase genetic variation?,no,no
+Is indicated the use of antioxidant supplements in patients at risk for coronary artery disease?,yes,no
+Is there evidence to suggest that triiodothyronine has neuroprotective properties in traumatic brain injury?,yes,yes
+Is Lysine-specific demethylase 1 (LSD1) a critical regulator of hematopoiesis?,no,yes
+Is K-63 linked protein ubiquitination related to proteasomal degradation?,yes,no
+Could transcription factors act as cell-cell signalling molecules?,no,yes
+is pharmacological treatment of subclinical hypothyroidism effective in reducing cardiovascular events?,no,no
+Are histone deacetylase (HDAC) inhibitors good candidates to control metastasis of solid tumors?,yes,yes
+Is muscle lim protein (MLP) involved in cardiomyopathies?,yes,yes
+Have 5q35 microdeletions been implicated in Sotos syndrome development?,yes,yes
+Is metabolic syndrome related with cardiovascular disease?,yes,yes
+Is there any functional association during viral replication between flaviviridae viral RNA depended RNA polymerase and viral helicase?,yes,yes
+Are defects in recombination repair involved in carcinogenesis?,yes,yes
+Are seizures among the neurological symptoms of incontinentia pigmenti?,yes,yes
+Is there a genome-wide technique for the detection of R-loop formation?,no,yes
+Can bioprinting use human cells?,yes,yes
+Is transcription-associated mutagenesis (TAM) related to gene expression levels?,yes,yes
+Is there a pharmacogenetic test for trastuzumab?,yes,yes
+Do carmustine wafers improve survival of glioblastoma patients?,yes,yes
+Is Dicer part of the RISC loading complex?,no,yes
+Is hypersensitivity to DNA crosslinking agents a hallmark of Fanconi anemia?,yes,yes
+Have C12orf65 mutations been associated with axonal neuropathy and optic atrophy?,no,yes
+Are psammoma bodies characteristic to meningiomas?,yes,yes
+Is cystatin C or cystatin 3 used as a biomarker of kidney function?,yes,yes
+Can fetal aneuploidy be detected with non-invasive prenatal testing?,yes,yes
+Is dichlorphenamide effective for periodic paralysis?,no,yes
+Is nivolumab used for treatment of Non–Small-Cell Lung Cancer?,yes,yes
+Does  thyroid hormone receptor beta1 affect insulin secretion?,yes,no
+Does replication timing affect the rate of somatic mutations?,yes,yes
+Is NOD1 activated in inflammation?,yes,yes
+Does magnesium sulfate improve outcomes of subarachnoid hemorrhage patients?,yes,no
+Does Rad9 interact with Aft1 in S.cerevisiae?,no,yes
+Are there any desmins present in plants?,no,no
+Are viruses involved in the etiology of human subacute thyroiditis?,yes,yes
+Is miR-126 involved in heart failure?,no,yes
+Does resveratrol reduce cardiac remodeling?,yes,yes
+Is oxalate renal excretion increased after bariatric surgery?,yes,yes
+Is there a role for transcription factories in genome organization?,yes,yes
+Is the length of the poly(A) tail involved in human disease?,yes,yes
+Are patients with marfan syndrome at increased risk of arrhythmias?,yes,yes
+Do selenoproteins and selenium play a role in prostate cancer prevention?,yes,no
+Has protein citrullination been implicated in rheumatoid arthritis?,yes,yes
+Do R-loops tend to form at sites of DNA replication?,yes,yes
+Is selenium deficiency involved in autoimmune thyroid disease?,yes,yes
+Is it safe to use Abatacept during pregnancy?,no,no
+Is STAT3 involved in EIF2AK2-dependent suppression of autophagy?,yes,yes
+Are CTCF and BORIS involved in genome regulation and cancer?,yes,yes
+Are Sidekick proteins members of the immunoglobulin superfamily?,no,yes
+Is there a relationship between junctin and ryanodine receptors?,no,yes
+Have mutations in the ZEB2 gene been found in any human syndrome?,yes,yes
+Is JTV519 (K201) a potential drug for the prevention of arrhythmias?,no,yes
+Are the Fanconi anemia genes a part of the same signalling pathway?,yes,yes
+Are there clinical trials using stem cells for the treatment of cardiac disease?,yes,yes
+Is DNA methylation an epigenetic modification of chromatin related to gene expression?,yes,yes
+Is Growth factor independence 1b (GFI1B) important for hematopoiesis?,yes,yes
+Has Revlimid been approved by the US Food and Drug Administration?,no,yes
+Has single guide RNA been used on human cells?,yes,yes
+Is Fibroblast Growth Factor 23 a phosphaturic hormone?,yes,yes
+Is  farnesoid X receptor (FXR) a nuclear receptor?,yes,yes
+Are DNA helicases involved in progeroid syndromes?,yes,yes
+Is there association of matrix metalloproteinases with behaviour of pituitary adenomas?,yes,yes
+Is Vitamin D deficiency in pregnant women associated with gestational diabetes?,yes,yes
+Does Chromatin Immunoprecipitation (ChIP) show a bias for highly expressed loci?,no,yes
+Is clathrin involved in E-cadherin endocytosis?,yes,yes
+Is Propofol used for short-term sedation?,yes,yes
+Does splicing occur co-transcriptionally?,yes,yes
+Are there clinical trials on stem cells in multiple sclerosis,yes,yes
+Are piRNAs involved in gene silencing?,yes,yes
+Can RG7112 inhibit MDM2?,no,yes
+Are there any specific antidotes for dabigatran?,yes,no
+Does amiodarone affect thyroid hormone receptors in the myocardium?,no,yes
+Does thyroid hormone affect cardiac remodeling?,yes,yes
+Are there any HCV replication inhibitors available?,yes,yes
+Is cocaine use associated with increased risk for intracerebral hemorrhage?,yes,yes
+Is miR-21 related to carcinogenesis?,yes,yes
+Are thyroid hormone receptor alpha1 mutations  implicated in thyroid hormone resistance syndrome?,yes,yes
+Is PLK2 involved in alpha-synuclein phosphorylation in Parkinson disease?,yes,yes
+Is there evidence for somatic mosaicism in Tuberous Sclerosis?,yes,yes
+Does smoking increase risk for glioblastoma?,no,no
+Is Wnt16b secreted in response to chemotherapy?,no,yes
+Do DNA double-strand breaks play a causal role in carcinogenesis?,yes,yes
+Do conserved noncoding elements co-occur with matrix-attachment regions?,no,yes
+Are Drosophila ultraconserved elements candidate ncRNAs?,yes,yes
+Does surgery for ovarian endometriomas improve fertility?,no,yes
+Are ACTA1 (alpha actin) and NEB (nebulin) genes related to nemaline myopathy?,yes,yes
+Could RG7112 be used as cancer therapy?,no,yes
+Does thyroid hormone affect cardiac remodeling ?,yes,yes
+Is armodafinil used for treatment of insomnia?,no,no
+Are there currently applications of deep learning in genomics?,yes,yes
+Are CpG islands located close to housekeeping genes?,yes,yes
+Is COL5A2 gene associated to ischemic heart disease?,no,yes
+Is nicotinamide effective for skin cancer prevention?,yes,yes
+,yes,NEI
+Could bioprinting be used in regenerative medicine against bone disease?,yes,yes
+Is macroautophagy a selective degradation process?,yes,yes
+Is there any link between conserved noncoding elements and alternative splicing in vertebrates?,yes,yes
+Is muscle regeneration possible in mdx mice with the use of induced mesenchymal stem cells?,no,yes
+Is the SDHAF2 gene encoding a protein necessary for flavination of SDHA?,no,yes
+Is zolpidem an antibiotic?,no,no
+Can desvenlafaxine be used at a dose of 50mg/day?,yes,yes
+Is there any association of the chromosomal region harboring the gene ITIH3 with schizophrenia?,no,yes
+Is the regulation of Vsr endonuclease independent of the growth phase of bacteria?,no,no
+Are there interactomes available for POU5F1 and SOX2?,no,yes
+Is Rheumatoid Arthritis related to myopathy?,no,yes
+Is EZH2 associated with prostate cancer?,yes,yes
+Is there any cross-talk between the Wnt and the Akt pathways?,yes,yes
+Has the protein GFP been used in transgenesis for live protein imaging?,yes,yes
+Is the Snord116 cluster associated with the Prader-Willi syndrome?,no,yes
+Is poly (ADP- ribosylation) involved in transcriptional control?,yes,yes
+Is nimodipine recommended for prevention of vasospasm in aneurysmal subarachnoid hemorrhage patients?,yes,yes
+Is lenvatinib effective for thyroid cancer?,yes,yes
+Was tamoxifen tested for treatment of glioma patients?,no,yes
+Are there any animal models for Niemann-Pick C1 disease?,yes,yes
+Does HER2 under-expression lead to favorable response to trastuzumab?,no,no
+Is the PTPN22 gene a biomarker for rheumatoid arthritis?,no,yes
+Can administration of the thyrotropin releasing hormone reduce fatigue in cancer patients?,no,yes
+Is curcumin a phytochemical?,yes,yes
+Is Fanconi anemia presented as a genetically and clinically heterogeneous disease entity?,yes,yes
+Is there evidence for de novo genesis of enhancers in vertebrates?,no,yes
+Is TNNI3K a cardiac-specific protein?,no,yes
+Is factor XI deficient in Hemophilia C?,no,yes
+Are EDNRB mutations involved in the development of Hirschsprung disease?,yes,yes
+Can the apoptosis regulator BAX trigger the release of cytochrome c?,yes,yes
+Are optogenetics tools used in the study and treatment of epilepsy?,yes,yes
+Is micro RNA 1 (miR-1) implicated in cardiac arrhythmias?,yes,yes
+Are there Conserved Noncoding Elements (CNEs) in invertebrate genomes?,yes,yes
+Does thyroid hormone signaling affect microRNAs expression in the heart?,no,yes
+Do all archaea possess multiple origins of DNA replication?,no,no
+Is p100 the precursor protein molecule of the NF-kappaB transcription factor subunit p50?,no,no
+Is there a difference in the rate between gene fusion and gene fission?,yes,yes
+Can cognitive behavioral therapy improve fatigue in cancer patients?,yes,yes
+Is there increased incidence of incontinence in athletes?,yes,yes
+Are there enhancer RNAs (eRNAs)?,yes,yes
+Are conserved noncoding elements associated with the evolution of animal body plans?,yes,yes
+Are DNA methylation maps applicable to the diagnosis of non-small-cell lung carcinomas?,yes,yes
+Is the protein product of the cylindromatosis gene (CYLD) a deubiquitinating enzyme?,yes,yes
+Has the presence of delayed enhancement been documented in athletes performing strenuous exercise?,no,yes
+Is triadin involved in cardiac function?,yes,yes
+Is Mammaprint approved by the United States Food and Drug Administration?,no,yes
+Is HER2 active only when it dimerizes?,yes,yes
+Are microRNA (miR) regulated through DNA methylation of their promoters?,yes,yes
+Are nucleosomes positioned at DNA replication origins?,yes,no
+Does nimotuzumab improve survival of glioblastoma patients?,yes,yes
+Is there a relation between ANP and transcapillary albumin escape?,yes,yes
+Can RNASeq be used for the analysis of nascent transcripts?,no,yes
+Do RNA:DNA hybrids preferentially form in high or low GC regions?,yes,yes
+Are shadow enhancers associated with development?,no,yes
+Does prudent diet reduce cardiovascular risk?,yes,yes
+,no,NEI
+Are there Conserved Noncoding Elements (CNEs) in plant genomes?,yes,yes
+Can tetracycline affect tooth formation?,yes,yes
+Could Catecholaminergic Polymorphic Ventricular Tachycardia (CPVT) cause sudden cardiac death?,yes,yes
+Is the ACE inhibitor indicated for lung cancer treatment?,no,no
+Are genes symmetrically distributed between leading and lagging DNA strand in bacteria?,no,no
+Is c-myc subject to regulation by the circadian clock?,yes,yes
+is there an increase in ultrasound comets after intense exercise?,no,yes
+Can cffDNA be used for non-invasive testing?,yes,yes
+Is the UGT1A1*28 polymorphism associated with irinotecan response in Caucasians?,yes,yes
+Do U6-associated proteins Lsm4 and Lsm6 interact with SMN?,yes,yes
+Does MVIIA and MVIIC bind to the same calcium channel?,yes,no
+Is arimoclomol a co-inducer of the heat shock response?,no,yes
+Has silicon been used in treatment of  incontinence ?,yes,yes
+Does the 3D structure of  the genome remain stable during cell differentiation?,no,no
+Does dronedarone  affect  T3 and T4 levels?,no,no
+Does triiodothyronine (T3) has cardiac angiogenic effects?,no,yes
+Is the HRC Ser96Ala variant associated with sudden cardiac death in patients with dilated cardiomyopathy?,no,yes
+Are BRAF mutations common in melanoma?,yes,yes
+Is it possible to determine the proteome of a formalin fixed and paraffin embedded  (FFPE) tissue?,yes,yes
+Is aganglionic megacolon a feature of Down syndrome?,no,yes
+Does HuR protein regulate the splicing process?,yes,yes
+Is Titin the largest single protein molecule found in Nature?,yes,yes
+Can clonidine be used to reduce agitation in children.,yes,yes
+Does ventriculoperitoneal shunt improve normal pressure hydrocephalus?,yes,yes
+Does Serca2a bind PLN in the heart?,yes,yes
+Is there any role for long noncoding RNAs in adipogenesis?,no,yes
+Is there any research that relates the function of Notch Signaling with Alzheimer Disease?,yes,yes
+Was modafinil tested for schizophrenia treatment?,yes,yes
+Is depression associated with poor prognosis of brain tumor patients?,no,yes
+Have germline variants been associated to colorectal cancer?,yes,yes
+,yes,NEI
+Is it possible to visualize subtahalamic nucleus by using transcranial ultrasound?,yes,yes
+Do thyroid hormone receptors change after brain injury?,yes,yes
+Is gastro esophageal reflux related to burning mouth syndrome?,no,no
+Is thrombophilia related to increased risk of miscarriage?,yes,yes
+Does nifedipine inhibit L-type calcium channels?,yes,yes
+Is there any data to suggest that TRH (thyrotropin releasing hormone) administration can improve symptom severity of amyotrophic lateral sclerosis patients?,yes,yes
+Can siRNA affect response to afatinib treatment?,yes,yes
+Is there an association between presenteeism and depression?,yes,yes
+Does triiodothyronine stimulate red blood cell sodium potassium pump?,no,no
+Are immune cells affected in Amyotrophic Lateral Sclerosis?,yes,yes
+Are OATP1B1 and OATP1B3 associated with bilirubin transport?,yes,yes
+Is thyroid hormone therapy indicated in patients with heart failure?,yes,no
+Is there a mouse model for Fanconi anemia?,yes,yes
+Could Hyperthermic intraperitoneal chemotherapy (HIPEC) be effective for the treatment of recurrent ovarian cancer?,yes,yes
+Is Rac1 involved in cancer cell invasion?,yes,yes
+Is the gene SLC6A2 associated with orthostatic intolerance?,no,yes
+Is macitentan an ET agonist?,no,no
+,yes,NEI
+Is CHEK2 involved in cell cycle control?,yes,yes
+Are the proteins Erbin (LAP2) and Merlin cooperating?,yes,yes
+Is abdominal pain a common symptom in autism?,yes,yes
+Are cyclophilins ubiquitously expressed?,yes,yes
+Are adenylyl cyclases always transmembrane proteins?,no,no
+Does low T3 negatively affect prognosis of patients after cardiac surgery?,yes,yes
+Does neuroglobin has neuroprotective properties in the setting of traumatic brain injury?,yes,yes
+"Does the concentration of protein HIF-1α increase after the administration of the cytoprotective prodrug""amifostine"" (ethyol) ?",no,yes
+Do Conserved noncoding elements act as enhancers?,yes,yes
+Can the iPS cell technology be used in Fanconi anemia therapy?,yes,yes
+Can Preimplantation Genetic Diagnosis (PGD) be used for gender selection?,yes,yes
+Has proteomics been used in the study of the dry eye syndrome?,yes,yes
+Is Tuberous Sclerosis a genetic disease?,yes,yes
+Does TRIM37 gene mutation causes Mulibrey nanism?,no,yes
+Have thyronamines effects on fat tissue?,no,yes
+Is there any protein that undergoes both mono-ubiquitination and poly-ubiquitination?,yes,yes
+Are pseudogenes enriched with housekeeping protein families?,no,yes
+Is olaparib effective for prostate cancer?,yes,yes
+Is physical performance influenced by thyroid hormone metabolism?,no,yes
+Do plant genomes contain CpG islands?,no,yes
+Are high-flow nasal cannulae effective for treatment of preterm infants?,yes,yes
+Does triiodothyronine play a regulatory role in insulin secretion from pancreas?,no,yes
+Is the Histidine-Rich Calcium Binding protein (HRC) related to arrhythmias and cardiac disease?,yes,yes
+Can adult humans be induced to produce fetal hemoglobin?,yes,yes
+Is Turcot syndrome associated with glioblastoma?,yes,yes
+Is Calcium/Calmodulin dependent protein kinase II (CaMKII) involved in cardiac arrhythmias and heart failure?,yes,yes
+Does SCRIB deregulation promote cancer?,yes,yes
+Is cardiac magnetic resonance imaging indicated in the pre-participation screening of athletes?,yes,no
+Is imatinib an antidepressant drug?,no,no
+Are ultraconserved elements depleted among copy number variants (CNVs)?,no,yes
+Is the microRNA 132 (miR-132) involved in brain pathologies?,yes,yes
+Does cucumber lower blood sugar in diabetics?,yes,yes
+Are Notch mutations related to T-cell Acute Lymphoblastic Leukemia (T-ALL)?,yes,yes
+Is the protein FAK (Focal Adhesion Kinase) phosphorylated?,yes,yes
+Does ghrelin play a role in ischemic stroke?,yes,yes
+Is LPS a microbial product?,yes,yes
+Has field-programmable gate array (FPGA) technology been used to solve sequence alignment problems?,yes,yes
+Is Achondroplasia associated with hearing loss?,yes,yes
+Is the JNK pathway activated during liver regeneration?,yes,yes
+Is STAT3 transcription factor regulated by mTORC1?,no,yes
+Is calcium overload involved in the development of diabetic cardiomyopathy?,no,yes
+Is RIP1 (RIP-1) part of the necrosome?,yes,yes
+Is the protein KCNQ2 associated with idiopathic epilepsy?,yes,yes
+Can RNAPolII function as an RNA-dependent RNA-polymerase?,yes,yes
+Does the Oncotype DX test work with paraffin embedded tissues?,yes,yes
+Is the PTPN22 gene a biomarker for Rheumatoid Arthritis?,yes,yes
+Is marijuana use associated with increased risk for stroke?,yes,yes
+Does fibronectin constitute a serum biomarker for Duchenne muscular dystrophy?,no,yes
+Are mutations in the STXBP1 gene associated with epilepsy?,yes,yes
+Is mitofusin 2 a receptor for parkin?,yes,yes
+Is there a relationship between thyroid hormone altered metabolism and coronary artery disease?,no,yes
+Are microtubules marked by glutamylation?,no,yes
+Is synapsin a phosphoprotein?,yes,yes
+Is Thalidomide currently a marketed drug?,yes,yes
+Could BRCA gene test used for breast and ovarian cancer risk?,yes,yes
+Has Glucose-6-phosphate dehydrogenase (G6PD) deficiency an X-linked inheritance?,yes,yes
+Is the toxin produced by Clostridium botulinum always deadly?,no,no
+Is there a role of regorafenib for sarcoma treatment?,yes,yes
+Is exon skipping correlated with exon circularization?,no,yes
+Is NADPH oxidase 5 expressed in rodents?,no,no
+Is the protein lefty an inhibitor of nodal?,yes,yes
+Is Migalastat used for treatment of Fabry Disease?,no,yes
+Do statins cause diabetes?,yes,yes
+Are deletions of chromosomal regulatory boundaries associated with congenital disease?,yes,yes
+Can the Micro-C XL method achieve mononucleosome resolution?,no,yes
+Can Diabetes be caused by a defect in a potassium chanel?,yes,yes
+Is rucaparib used for ovarian cancer treatment?,yes,yes
+Could hypophosphatemic rickets cause craniosynostosis?,yes,yes
+Can beans induce apoptosis?,yes,yes
+Is treatment resistant depression related to vitamin B9?,yes,yes
+Is adalimumab effective for hidradenitis suppurativa?,yes,yes
+Can NEECHAM Confusion Scale be used for evaluation of postoperative delirium?,no,yes
+Is there an association between Muenke Syndrome and FGFR3 gene mutation?,yes,yes
+Has small pox been eradicated from the world?,yes,yes
+Is there alternative polyadenylation during zebrafish development?,yes,yes
+Are alterations in ultraconserved elements implicated in breast cancer?,yes,yes
+Is there any tool that facilitates the functional analysis of cis-regulatory regions in zebrafish?,yes,yes
+Has whole exome sequencing been performed in Alzheimer patients?,yes,yes
+Is Stat4 a transcription factor?,yes,yes
+Have the promoter regions of the genes implicated in Rett Syndrome been characterized with CAGE?,no,yes
+"Has ""RNA interference"" been awarded Nobel prize?",yes,yes
+Is there any role for Pds5b in cohesion establishment?,no,yes
+Could plasmepsins be used as targets for developing anti-malaria drugs?,yes,yes
+Is avanafil indicated for treatment of erectile dysfunction?,no,yes
+Is there a role for gamma knife in treatment of Obsessive-Compulsive Disorder?,yes,yes
+Can NADPH oxidase be inhibited by apocynin and diphenylene iodonium?,yes,yes
+Does NADPH oxidase 5 require any subunit for function?,no,no
+Is NSD-1015 an inhibitor of Aromatic L-Amino Acid Decarboxylase?,yes,yes
+Is pseudouridine a RNA modification?,yes,yes
+Do IEG create a ripple effect of transcription?,yes,yes
+Do T-Cells regulate neuropathic pain?,yes,yes
+Can telomere length shortening be reversed by telomerase?,yes,yes
+Is ABCE1 involved in ribosomal recycling?,yes,yes
+Does oculocutaneous albinism show an autosomal recessive inheritance?,yes,yes
+Are Ultra-conserved elements (UCEs) enriched in segmental duplications?,no,no
+Do normal cells express the protein TERT?,yes,no
+Is there any involvement of the long non-coding RNA Gomafu in schizophrenia?,no,yes
+Is butterfly rash a symptom of Systemic lupus erythematosus?,yes,yes
+Is infertility characteristic of individuals with Fanconi anemia?,no,yes
+Is golimumab effective for ulcerative colitis?,yes,yes
+Does mTOR regulate the translation of MAPKAPK2?,no,yes
+Do histone variant mH2A (macro-H2A) levels decrease upon differentiation?,no,no
+Could divalent metal transporter 1 deficiency lead to anemia?,yes,yes
+Does the hERG gene code for a protein which is part of a sodium channel?,no,no
+Is lenvatinib effective for renal cell carcinoma?,yes,yes
+Does HuR bind to the untranslated regions (UTRs) of mRNAs?,yes,yes
+Is H4K20 methylation associated with DNA replication?,yes,yes
+Does CRISPR inversion of CTCF sites alter genome topology?,yes,yes
+Is there a role of proton beam therapy in medulloblastoma treatment?,yes,yes
+Are there canonical marks of active chromatin in developmentally regulated genes?,yes,no
+Are there methods for generating highly multiplexed ChIP-seq libraries?,yes,yes
+Is Doxorubicin cardiotoxic?,yes,yes
+Is the mouse Sry gene locus free of repetitive sequences?,no,no
+Is Meis1 implicated in microphthalmia?,yes,yes
+Can Pentraxin 3 predict outcomes of sepsis?,no,yes
+Is ocular melanosis a risk factor for uveal melanoma?,yes,yes
+Is siltuximab effective for Castleman disease?,yes,yes
+Is the enzyme EPRS phosphorylated?,yes,yes
+Is there a relationship between B cells and Multiple Sclerosis?,yes,yes
+Does Yersinia pestis causes a respiratory infection?,yes,yes
+Are the genes for marneral biosynthesis scattered in the genome of A. thaliana?,no,no
+Is Dupilumab used for treatment of atopic dermatitis?,yes,yes
+Does Jarid2 play a role in early embryo development?,yes,yes
+Is PUVA therapy indicated for eczema treatment?,yes,yes
+Do brown fat cells produce heat?,yes,yes
+Is Melioidosis caused by the bacterium\xa0Burkholderia pseudomallei?,yes,NEI
+Can glyburide reduce cerebral edema?,yes,yes
+Has the gorilla genome been determined?,yes,yes
+Is vemurafenib used for thyroid cancer?,yes,yes
+Are mutations in the C9orf72  gene associated with macular degeneration?,no,no
+Is the number of described human nuclear mutations less than 50000?,no,no
+Is Musclin a secretory peptide?,no,yes
+Are cutaneous porphyrias inherited with a recessive pattern?,no,no
+Can methylenetetrahydrofolate reductase (MTHFR) gene mutations cause homocystinuria?,yes,yes
+Can valproic acid prolong survival of glioblastoma patients?,yes,yes
+Is Cryptococcus neoformans a frequent cause of isolated skin infections in immunocompromised individuals,no,no
+Is Obeticholic Acid used for treatment of Primary Biliary Cholangitis?,yes,yes
+Does the word ovine refers to goats?,no,no
+Does GATA-1 regulate ribosomal protein genes?,no,yes
+Does the TOP2B/TOP2A expression ratio affect the response to AML chemotherapy?,no,yes
+Is Lennox-Gastaut Syndrome usually diagnosed in older adults?,no,no
+Is Beta-Thalassemia is associated with a mutation or deletion of the gene that codes for alpha globin?,yes,no
+Is diphosphatidylglycerol (cardiolipin) a phospholipid of the mitochondrial membranes?,yes,yes
+Have studies shown that there is no link between DNA methylation patterns and Post Traumatic Stress Disorder?,no,no
+Is POLD3 essential for mouse development?,no,yes
+Are hepadnaviral minichromosomes free of nucleosomes?,no,no
+Is Cri Du Chat associated with an expansion of a repeat with in the gene found on chromosome 5?,no,no
+Is it feasible to obtain DNA read lengths that exceed 30 Kb?,yes,no
+Is osteocrin expressed exclusively in the bone?,no,no
+Is skin color affected by variations of the SLC24A5 gene?,yes,yes
+Do circRNAs remain untranslated?,no,no
+Is autophagy the process where bacteria ingest viral particles?,no,yes
+Is intraoperative radiotherapy used for treatment of glioblastoma?,yes,no
+Is dexamethasone recommended for treatment of intracerebral hemorrhage?,yes,no
+Is airplane stroke syndrome a common disease.,no,no
+Is hydroxyurea usually used to treated infectious disease?,no,no
+Can acupuncture cause spinal epidural hematoma?,no,yes
+Is edema a symptom of nephrotic syndrome?,yes,yes
+Is there an association between Histone H3.3 mutations and glioma?,yes,yes
+Is Pfh1 a component of the replisome?,no,no
+Does the Abelson-related gene (ARG) gene encode for a serine kinase?,no,no
+Is Prochlorococcus the most abundant photosynthetic organism?,yes,yes
+Is dupilumab an antibody targeting the IL-1 receptor?,no,no
+Does the histone chaperone ASF1 interact with histones H1/H2?,no,no
+Is Hepatic mesenchymal hamartoma usually a malignant tumor?,no,no
+Are selenium supplements recommended for prostate cancer prevention?,no,no
+Is there any involvement of L1 retrotransposition in the Rett syndrome?,yes,yes
+Is Downs syndrome associated with decreased risk of leukemia?,no,no
+Does PCSK9 (Proprotein convertase subtilisin/kexin type 9) binds with HDL-receptor (HDL-R)?,no,no
+Is apremilast effective for psoriatic arthritis?,yes,yes
+Is there any role of TBR1 in autism?,yes,yes
+Is sonidegib effective for basal cell carcinoma?,yes,yes
+Does RNA polymerase II have RNA cleavage activity?,yes,yes
+Is there a sequence bias in MNase digestion patterns?,no,yes
+Is NEMO a zinc finger protein?,no,yes
+Does TFIIS affect nucleosome positioning?,no,yes
+Is tretinoin effective for photoaging?,yes,yes
+Does TUC.338 inhibit colorectal cancer?,no,no
+Has ruxolitinib received FDA approval?,yes,yes
+Is scuba diving safe during pregnancy?,no,no
+Does deflazacort have more side effects than prednisone?,no,no
+Does echinacea increase anaphylaxis risk?,no,yes
+Are neurexins localized at pre-synapses?,yes,yes
+Is there any role of 5hmC in T-cell development and differentiation?,no,yes
+Are there ultraconserved genomic regions in the budding yeast?,no,yes
+Is davunetide being considered for the treatment of progressive supranuclear palsy?,no,yes
+Is autophagy modulated in a circadian fashion?,yes,yes
+Is Drk essential for anesthesia-resistant memory (ARM) in Drosophila?,no,yes
+Are TAD boundaries in Drosophila depleted in highly-expressed genes?,no,no
+Is there increased recombination rate in human regulatory domains?,no,no
+Is enzastaurin effective treatment of glioblastoma?,yes,no
+Is dasatinib effective for treatment of glioblastoma?,yes,no
+,yes,NEI
+,yes,NEI
+Do cephalopods use RNA editing less frequently than other species?,no,no
+Is there an RNAi drug being developed to treat amyloidosis?,yes,yes
+Is there an association between carcinoid syndrome and mitral valve disease?,yes,yes
+Are there RNAi approaches considered for the treatment of kidney injury?,yes,yes
+Is propranolol used for treatment of infantile hemangioma?,yes,yes
+Can the CEP290 gene mutations be targeted by AAV-mediated gene therapy?,yes,no
+Are mutations in the nf1 gene associated with memory?,yes,yes
+Is DNA methylation correlated with nucleosome occupancy?,yes,yes
+Do bacteria from the genus Morexella cause respiratory infections?,no,yes
+Do chromatin features predict genes associated with eQTLs?,no,yes
+Is Kummell’s disease an avascular necrosis of the vertebral body?,yes,yes
+Are Conserved Nonexonic Elements (CNEEs) important in phylogenomics research?,no,yes
+Can the yeast protein Abf1 act as insulator?,no,yes
+Is there any linear-time and linear-space algorithm for the computation of avoided words in biological sequences?,no,yes
+Is a CpG island methylator phenotype involved in ependymomas?,yes,yes
+Are loop domains preserved upon cohesin loss?,no,no
+Is Loss of function one of the cardinal signs of inflammation?,yes,yes
+Does the association of PARP1 and CTCF follow a circadian rhythm?,no,yes
+Does erythromycin increase risk of hypertrophic pyloric stenosis?,no,yes
+Has the proteome of mice hippocampus been analysed?,yes,yes
+,yes,NEI
+Are mouse chromosomes acrocentric?,yes,yes
+Is overproduction of transthyretin is associated with amyloidosis associated neuropathy?,yes,yes
+"SGOT is an abbreviation for an enzyme other wise known as alanine amino transferase, yes or no?",no,no
+Is patisiran currently (November 2017) in clinical phase II trials?,no,no
+,no,NEI
+Are there mammalian promoters with distal enhancer functions?,yes,yes
+Is autosomal dominant inheritanced form of Osteogenesis imperfecta caused by mutations in the genes associated with collagen production?,yes,yes
+Is Apremilast effective for Behcet’s syndrome?,yes,yes
+Are splicing speckles associated with transcription?,yes,no
+Does Enzastaurin improve survival of glioblastoma patients?,no,no
+Is Tofacitinib effective for Ulcerative Colitis?,yes,yes
+Is CREB a key memory protein?,yes,yes
+Is cilengitide effective for treatment of glioblastoma?,yes,no
+Can multiple myeloma patients develop hyperviscosity syndrome?,yes,yes
+Does the human lncRNA LINC-PINT promote tumorigenesis?,no,no
+Is LDB1-mediated enhancer looping dependent on cohesin?,no,no
+Is there any link between ERCC1-XPF and cohesin?,no,yes
+Does Evolocumab improve cognitive function?,no,no
+Can radius fracture cause carpal tunnel syndrome?,yes,yes
+Can Logic Alignment Free (LAF) be used for bacterial genomes classification?,no,yes
+Is Marfan syndrome associated with chordal rupture?,no,yes
+Can canagliflozin cause euglycemic diabetic ketoacidosis?,yes,yes
+Is there an association between Klinefelter syndrome and breast cancer?,yes,yes
+"Are the human bombesin receptors, GRPR and NMBR, frequently overexpressed G-protein-coupled-receptors by lung-cancers?",yes,yes
+Is vorinostat effective for glioblastoma?,yes,no
+Is there any role of Dlx1 and Dlx2 transcription factors in cortical interneurons?,yes,yes
+Has ATF4 transcription factor been linked to cancer and neoplastic transformation?,yes,yes
+Are patients with Sjogren syndrome at increased risk for lymphoma?,yes,yes
+Does prolactinoma increase osteoporosis risk?,yes,yes
+,yes,NEI
+Is creatinine assessment included in the MELD score?,yes,yes
+Is celiac disease caused by gliadin-induced transglutaminase-2 (TG2)-dependent events ?,no,yes
+"Does wheat belongs to the genus Avena, yes or no?",no,no
+Does Uc.160 promote cancer?,no,no
+Can doxycycline cause photosensitivity?,yes,yes
+Are paralog genes co-regulated?,yes,yes
+Is polyadenylation a process that stabilizes a protein by adding a string of Adenosine residues to the end of the molecule?,no,no
+Are stress granules membraneous?,no,no
+Is the consumption of chocolate associated with an increase in cardiovascular disease?,no,no
+Is the gene CDKN2A nevogenic?,no,yes
+Are there ways of joint Bayesian inference of risk variants?,yes,yes
+Has intepirdine been evaluated in clinical trials? (November 2017),no,yes
+Is subacute sclerosing panencephalitis caused by the Measles vaccine?,no,no
+Does armodafinil improve fatigue of glioma patients?,no,no
+Is pregabalin effective for sciatica?,no,no
+Can gas vesicles be detected by ultrasound?,yes,yes
+Is Citrobacter rodentium pathogenic?,yes,yes
+Can CD55 deficiency cause thrombosis?,no,yes
+Are sleep apnea and snoring associated with cardiac arrhythmias?,yes,yes
+Are osteoclasts specialized in bone degradation?,yes,yes
+Does temsirolimus improve survival of glioblastoma patients?,yes,no
+Does MC1R palmitoylation reduce pigmentation?,no,no
+"A bite from the Lone Star Tick Amblyomma americanum, can cause the victim to become allergic to red meat, yes or no?",yes,yes
+Is Rucaparib effective for ovarian cancer?,yes,yes
+Does verubecestat activate BACE?,no,no
+Is Tocilizumab effective for Giant-Cell Arteritis?,yes,yes
+Is there a link between nuclear position and DNA repair pathway choice?,yes,yes
+Can non ubiquitinated Tomm20 promote mitophagy?,no,no
+Is DNA polymerase θ involved in DNA repair?,yes,yes
+Can nanoparticles be used for afterglow imaging?,yes,yes
+Is there any role of interleukin-11 in cardiovascular fibrosis?,no,yes
+Is there a disease or condition called Exploding Head Syndrome?,yes,yes
+Is Enlimomab effective for stroke treatment?,no,no
+Are AAV vectors considered for the treatment of retinal dystrophies?,yes,yes
+Does International Citicoline Trial on acUte Stroke trial supports efficacy of citicoline for stroke treatment?,no,no
+Is human lysyl oxidase-like 2 a glycoprotein?,no,yes
+Can GDF15 be a biomarker for metformin treatment?,no,yes
+Has rituximab been considered as a treatment for chronic fatigues syndrome? (November 2017),yes,yes
+Does oncogene-induced DNA replication stress inhibit genomic instability?,no,no
+Is the petrous bone used in ancient DNA sampling?,yes,yes
+Is recursive splicing more common in short introns?,no,no
+Is Lysyl oxidase crosslinking collagen?,yes,yes
+Is sternotomy closure done using either a sternal ZipFix™ implant  or conventional steel wire following cardiac surgery?,yes,yes
+Is transcription of eRNA bidirectional?,yes,yes
+Is the protein pelota a ribosomal rescue factor?,yes,yes
+Is CXCL7 a chemokine?,yes,yes
+The TRPM2 gene is associated with development of spontaneous thromboembolism?,no,no
+,no,NEI
+Is lumican a secreted protein?,yes,yes
+Is Brucella abortus the organism that causes brucillosis known to cause spontaneous abortions in humans?,no,no
+Is p53 a transcription factor?,yes,yes

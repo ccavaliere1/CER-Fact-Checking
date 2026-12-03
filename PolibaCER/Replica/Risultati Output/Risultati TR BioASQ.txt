@@ -1,16 +1,12 @@
+GEMINI 3.5 FLASH LITE - 704 CASI
 
-100%|██████████| 74/74 [00:08<00:00,  8.79it/s]
-{'eval_loss': 0.48385345935821533, 'eval_precision': 0.5723646723646724, 'eval_recall': 0.5400378310214375, 'eval_f1': 0.5422528185174099, 'eval_runtime': 8.8107, 'eval_samples_per_second': 16.798, 'eval_steps_per_second': 8.399, 'epoch': 0.98}
- 100%|██████████| 74/74 [00:08<00:00,  8.74it/s]
-{'eval_loss': 0.5286062359809875, 'eval_precision': 0.5940860215053764, 'eval_recall': 0.5882723833543506, 'eval_f1': 0.5908943089430895, 'eval_runtime': 8.4523, 'eval_samples_per_second': 17.51, 'eval_steps_per_second': 8.755, 'epoch': 1.99}
-100%|██████████| 81/81 [11:39<00:00,  8.95s/it]
-{'eval_loss': 0.5799057483673096, 'eval_precision': 0.6213675213675214, 'eval_recall': 0.5895334174022698, 'eval_f1': 0.5995670995670995, 'eval_runtime': 8.8846, 'eval_samples_per_second': 16.658, 'eval_steps_per_second': 8.329, 'epoch': 2.93}
+100%|██████████| 71/71 [00:08<00:00,  8.05it/s]
+{'eval_loss': 0.365641325712204, 'eval_precision': 0.7312192118226601, 'eval_recall': 0.7511705685618729, 'eval_f1': 0.7402482979575491, 'eval_runtime': 8.7221, 'eval_samples_per_second': 16.166, 'eval_steps_per_second': 8.14, 'epoch': 0.99}
+100%|██████████| 71/71 [00:08<00:00,  8.18it/s]
+{'eval_loss': 0.339603453874588, 'eval_precision': 0.7529248768472906, 'eval_recall': 0.7747491638795987, 'eval_f1': 0.7628354024829795, 'eval_runtime': 8.7433, 'eval_samples_per_second': 16.127, 'eval_steps_per_second': 8.121, 'epoch': 1.97}
+100%|██████████| 71/71 [00:08<00:00,  8.46it/s]
+{'eval_loss': 0.3348360061645508, 'eval_precision': 0.7877926421404682, 'eval_recall': 0.7877926421404682, 'eval_f1': 0.7877926421404682, 'eval_runtime': 8.5748, 'eval_samples_per_second': 16.444, 'eval_steps_per_second': 8.28, 'epoch': 2.96}
 
+Test set evaluation metrics: {'eval_loss': 0.3330797255039215, 'eval_precision': 0.7812068965517242, 'eval_recall': 0.7812068965517242, 'eval_f1': 0.7812068965517242, 'eval_runtime': 9.2122, 'eval_samples_per_second': 15.306, 'eval_steps_per_second': 7.707, 'epoch': 2.96}
 
-{'train_runtime': 713.0773, 'train_samples_per_second': 1.86, 'train_steps_per_second': 0.114, 'train_loss': 0.3548533592695071, 'epoch': 2.93}
-100%|██████████| 81/81 [11:53<00:00,  8.80s/it]
-100%|██████████| 74/74 [00:08<00:00,  8.53it/s]
-
-Test set evaluation metrics: {'eval_loss': 0.4251076579093933, 'eval_precision': 0.7312195121951219, 'eval_recall': 0.7241488020176545, 'eval_f1': 0.7275710284113646, 'eval_runtime': 8.8051, 'eval_samples_per_second': 16.808, 'eval_steps_per_second': 8.404, 'epoch': 2.93}
-
-Process finished with exit code 0
+F1 FINALE: 0.7812

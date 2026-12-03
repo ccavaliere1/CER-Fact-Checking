@@ -30,6 +30,14 @@ def get_completion(prompt_template, model, max_tokens=50):
             if chunk.choices[0].delta.content:
                 answer += chunk.choices[0].delta.content
 
+    elif model == "ERROR-TEST":
+        print("Risposta predefinita trasmessa")
+
+        return (
+            "Label: NaN\n"
+            "Justification: Impossibile ottenere una risposta dal modello."
+        )
+
     elif model == "google/diffusiongemma-26b-a4b-it":
         client = OpenAI(
             base_url="https://integrate.api.nvidia.com/v1",
