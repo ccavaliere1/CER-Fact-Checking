@@ -47,7 +47,7 @@ def preprocess_and_tokenize(text: str) -> list[str]:
     return tokens
 
 # -------------------------------------------------- BUILD BM25 INDEX -------------------------------------------------
-def build_bm25_index(corpus_path: Path, min_df: int = 10) -> dict:
+def build_bm25_index(corpus_path: Path, min_df: int = 10, save_index: bool = True) -> dict:
 
     start = time.time()
 
@@ -93,8 +93,10 @@ def build_bm25_index(corpus_path: Path, min_df: int = 10) -> dict:
         "elapsed_seconds": elapsed,
     }
 
-    with open(index_output_path, "wb") as file:
-        pickle.dump(index_artifact, file)
+    if save_index:
+        with open(index_output_path, "wb") as file:
+            pickle.dump(index_artifact, file)
+            print(f"Indice BM25 salvato in {index_output_path}\n")
 
     print(f"Completato in {elapsed:.2f}s | Documenti: {len(doc_ids)} | Termini (df>={min_df}): {len(valid_terms)}")
     print(f"Indice BM25 salvato in {index_output_path}\n")

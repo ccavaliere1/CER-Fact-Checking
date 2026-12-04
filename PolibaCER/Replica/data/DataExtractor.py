@@ -1,4 +1,5 @@
 ﻿import csv
+import argparse
 import random
 from pathlib import Path
 
@@ -10,6 +11,106 @@ OUTPUT_PATH = DATA_DIR / "pubmed_1-5M_abstracts.csv"
 
 SAMPLE_SIZE = 1_500_000
 SEED = None  # Imposta un intero, ad esempio 42, per ripetere lo stesso campionamento
+
+
+def repair_pubmed_csv_in_place(path: Path) -> dict[str, int]:
+    """Rimuove dal CSV i record con PMID non numerico o AbstractText vuoto."""
+    path = Path(path)
+
+    def file_state() -> tuple[int, int, int, int]:
+        stat = path.stat()
+        return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+    def csv_records(source):
+        raw_lines: list[bytes] = []
+        first_line = True
+
+        def decoded_lines():
+            nonlocal first_line
+            while line := source.readline():
+                raw_lines.append(line)
+                encoding = "utf-8-sig" if first_line else "utf-8"
+                first_line = False
+                yield line.decode(encoding)
+
+        reader = csv.reader(decoded_lines(), strict=True)
+        while True:
+            try:
+                row = next(reader)
+            except StopIteration:
+                return
+            except csv.Error as exc:
+                raise ValueError(
+                    f"CSV malformato vicino alla riga fisica {reader.line_num}: {exc}"
+                ) from exc
+
+            raw_record = b"".join(raw_lines)
+            raw_lines.clear()
+            yield row, raw_record
+
+    initial_state = file_state()
+    with path.open("rb") as source:
+        rows = iter(csv_records(source))
+        try:
+            header, _ = next(rows)
+        except StopIteration:
+            raise ValueError(f"Il CSV è vuoto: {path}") from None
+
+        for column in ("PMID", "AbstractText"):
+            if header.count(column) != 1:
+                raise ValueError(f"Colonna '{column}' assente o duplicata nell'header.")
+
+        pmid_index = header.index("PMID")
+        abstract_index = header.index("AbstractText")
+
+        def is_valid(row: list[str]) -> bool:
+            return (
+                len(row) == len(header)
+                and row[pmid_index].strip().isascii()
+                and row[pmid_index].strip().isdecimal()
+                and bool(row[abstract_index].strip())
+                and "\x00" not in row[abstract_index]
+            )
+
+        checked = 0
+        invalid = 0
+        for row, _ in tqdm(rows, desc="Verifica CSV PubMed", unit="record"):
+            checked += 1
+            if not is_valid(row):
+                invalid += 1
+
+    if file_state() != initial_state:
+        raise RuntimeError("Il file è cambiato durante la verifica; riparazione annullata.")
+
+    if invalid == 0:
+        print(f"Verifica completata: {checked} record validi, nessuna riga da rimuovere.")
+        return {"records_checked": checked, "rows_removed": 0}
+
+    # La prima passata ha verificato il CSV; ora compatta i record validi in-place.
+    written = 0
+    with path.open("r+b") as file:
+        rows = iter(csv_records(file))
+        _, raw_header = next(rows)
+        write_position = len(raw_header)
+
+        for row, raw_record in tqdm(rows, desc="Riparazione CSV PubMed", unit="record"):
+            read_position = file.tell()
+            if is_valid(row):
+                file.seek(write_position)
+                file.write(raw_record)
+                write_position += len(raw_record)
+                written += 1
+            file.seek(read_position)
+
+        file.truncate(write_position)
+        file.flush()
+
+    print(f"Riparazione completata: rimossi {invalid} record; mantenuti {written}.")
+    return {
+        "records_checked": checked,
+        "rows_removed": invalid,
+        "records_kept": written,
+    }
 
 
 def extract_random_articles(
@@ -75,4 +176,4 @@ def extract_random_articles(
 
 
 if __name__ == "__main__":
-    extract_random_articles(INPUT_PATH, OUTPUT_PATH)
+    repair_pubmed_csv_in_place(INPUT_PATH)

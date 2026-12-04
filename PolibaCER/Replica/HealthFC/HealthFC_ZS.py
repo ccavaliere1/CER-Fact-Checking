@@ -12,13 +12,13 @@ from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 healthFC_path = DATA_PATH / "HealthFC_k20_sentences.csv"
 final_result_name = "HealthFC_ZS_final_results"
-# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "gemini-3.5-flash-lite"
 justificated_outpath = DATA_PATH / "HealthFC_justified_results.csv"
 START_INDEX = 0
-NUM_ROWS = 4 #750
+NUM_ROWS =25 #750
 NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
@@ -49,14 +49,14 @@ else:
     dfj = pd.read_csv(justificated_outpath)
 
 # pulire il dataframe da righe con valori inutilizzabili
-dfj = dfj.dropna(subset=["Predicted label"])
-dfj = dfj[
-    ~dfj["Predicted label"].astype("string")
-    .str.strip()
-    .str.lower()
-    .isin(["", "nan", "none", "<na>"])
-]
+predicted_labels = dfj["Predicted label"].astype("string").str.strip().str.lower()
+failed_mask = predicted_labels.isna() | predicted_labels.isin(["", "nan", "none", "<na>"])
 
+failed_justification = dfj.loc[failed_mask].copy()
+failed_justification.to_csv(DATA_PATH / "failed_justification.csv", index=False)
+
+dfj = dfj.loc[~failed_mask].copy()
+dfj = dfj.drop_duplicates(subset=["Claim"], keep="first").reset_index(drop=True)
 # Save the justified dataframe to a CSV file
 dfj.to_csv(justificated_outpath, index=False)
 print(f"Justified dataframe saved to {justificated_outpath}")

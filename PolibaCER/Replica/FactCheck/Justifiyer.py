@@ -84,10 +84,6 @@ def justify_dataframe(dataframe, start_index=0, num_rows=2, llm_model="bartowski
 
         '''
 
-
-
-
-
         responses = _get_completion_with_rate_limit(prompt_template, model=llm_model, max_tokens=400)
         Risposta = ''.join([str(r) for r in responses])
 

@@ -1,0 +1,16 @@
+﻿--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------
+Precision per class: [0.38666667 0.47368421 0.71428571]
+Precision: 0.5249
+Recall: 0.4940
+F1 Score: 0.4657
+F1 per class: [0.49785408 0.2278481  0.6712963 ]
+--------------------------------------------------------------------------------------------------------------
+Classifying claims: 100%|██████████| 372/372 [15:34<00:00,  2.51s/claim]
+Risultati zero-shot salvati in C:\RedFoX_Studio\Politecnico\Laurea Magistrale\Information Retrieval\CER-Fact-Checking\PolibaCER\Replica\HealthFC\data\Results/HealthFC_ZS_final_results.csv
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.24013158 0.39130435 0.71111111]
+Precision: 0.4475
+Recall: 0.4082
+F1 Score: 0.2768
+F1 per class: [0.38219895 0.2195122  0.22857143]
+--------------------------------------------------------------------------------------------------------------
