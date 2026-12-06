@@ -13,14 +13,14 @@ from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
 final_result_name = "BioASQ_ZS_final_results"
-justificated_outpath = DATA_PATH / "BioASQ_justified_results_741.csv"
+justificated_outpath = DATA_PATH / "BioASQ_justified_results_744.csv"
 # LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
 LLM_MODEL = "gemini-3.5-flash-lite"
 # LLM_MODEL = "ERROR-TEST"
 START_INDEX = 0
-NUM_ROWS = 741
+NUM_ROWS = 745
 NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
@@ -29,12 +29,12 @@ bioasq_data = get_bioasq_data()
 claims = bioasq_data["claims"]
 true_labels = bioasq_data["labels"]
 
-# -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
-inverted_index = load_bm25_index()
-
-# -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
+# -------------------------------------------- BM25 INDEX ------------------------------------------- #
 if not bioASQ_path.exists():
     print(f"Nessun file '{bioASQ_path}' trovato su disco.\nCreo il file...")
+    # -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
+    inverted_index = load_bm25_index()
+    # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
     start_BM25_retrieval(inverted_index, claims, output_filename="BioASQ")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #

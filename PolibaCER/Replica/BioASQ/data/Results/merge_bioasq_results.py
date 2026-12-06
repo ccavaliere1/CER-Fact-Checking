@@ -5,8 +5,8 @@ import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = DATA_DIR.parent / "Results"
-INPUT_FILES = (DATA_DIR / "472.csv", DATA_DIR / "235.csv", DATA_DIR / "33.csv")
-OUTPUT_FILE = RESULTS_DIR / "BioASQ_justified_results_741.csv"
+INPUT_FILES = (DATA_DIR / "262.csv", DATA_DIR / "482.csv")
+OUTPUT_FILE = RESULTS_DIR / "BioASQ_justified_results_744.csv"
 
 
 def main():
@@ -15,8 +15,8 @@ def main():
         raise ValueError("I file CSV hanno intestazioni diverse e non possono essere uniti.")
 
     merged = pd.concat(dataframes, ignore_index=True)
-    if len(merged) != 740:
-        raise ValueError(f"Attese 740 righe complessive, trovate {len(merged)}.")
+    if len(merged) != 744:
+        raise ValueError(f"Attese 744 righe complessive, trovate {len(merged)}.")
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     merged.to_csv(OUTPUT_FILE, index=False)

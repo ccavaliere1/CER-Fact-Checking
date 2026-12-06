@@ -20,7 +20,9 @@ def generate_justification(row, classes=None):
     max_length = 512 # Some buffer for tokens
     if len(justification1) > max_length:
         justification1 = justification1[:max_length]
-    output = zeroshot_classifier(claim, classes, hypothesis_template="The claim is '{}' for: " + justification1, multi_label=False)
+    safe_justification = justification1.replace("{", "{{").replace("}", "}}")
+    hypothesis_template = f"The claim is '{{}}' for: {safe_justification}"
+    output = zeroshot_classifier(claim, classes, hypothesis_template=hypothesis_template, multi_label=False)
 
     final_justification = f'{output}. Predicted label was {predicted_label}. True label was {true_label}'
 

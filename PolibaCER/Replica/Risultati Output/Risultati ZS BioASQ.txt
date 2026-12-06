@@ -1,8 +1,17 @@
-GEMINI 3.5 FLASH LITE 472 CASI
+GEMINI 3.5 FLASH LITE 472 CASI -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
 --------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
 Precision per class: [0.94871795 0.26712329]
 Precision: 0.6079
 Recall: 0.7218
 F1 Score: 0.6080
 F1 per class: [0.82797203 0.3880597 ]
+--------------------------------------------------------------------------------------------------------------
+
+27GB Pubmed landscape - GEMINI 3.5 FLASH LITE 722 CASI -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.95517241 0.8015873 ]
+Precision: 0.8784
+Recall: 0.8760
+F1 Score: 0.8772
+F1 per class: [0.95599655 0.79841897]
 --------------------------------------------------------------------------------------------------------------
