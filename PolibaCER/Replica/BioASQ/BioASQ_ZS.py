@@ -1,8 +1,10 @@
 ﻿import re
 from pathlib import Path
 import pandas as pd
+import torch
 from huggingface_hub.utils import tqdm
 from sklearn.metrics import precision_score, recall_score, f1_score
+from transformers import pipeline, AutoTokenizer
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.BioASQ.DataCreator.DatasetMaker import get_bioasq_data
@@ -99,10 +101,15 @@ final_dataframe = final_dataframe.rename(columns={
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
 
 # -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
+device = 0 if torch.cuda.is_available() else -1
+model_name = "MoritzLaurer/deberta-v3-large-zeroshot-v1.1-all-33"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tokenizer=tokenizer, device=device)
+
 results = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["yes", "no"])
+        validity = generate_justification(row, classes=["True", "False", "NEI"], zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")

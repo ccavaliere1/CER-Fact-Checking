@@ -2,12 +2,15 @@
 from pathlib import Path
 import pandas as pd
 from huggingface_hub.utils import tqdm
+import torch
 from sklearn.metrics import precision_score, recall_score, f1_score
+from transformers import pipeline, AutoTokenizer
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.HealthFC.DataCreator.DatasetMaker import get_healthfc_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
 from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
+from PolibaCER.Replica.HealthFC.data.Results.failed_extractor import get_failed_healtfc_data
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 healthFC_path = DATA_PATH / "HealthFC_k20_sentences.csv"
@@ -16,13 +19,14 @@ final_result_name = "HealthFC_ZS_final_results"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
 LLM_MODEL = "gemini-3.5-flash-lite"
-justificated_outpath = DATA_PATH / "HealthFC_justified_results.csv"
+justificated_outpath = DATA_PATH / "HealthFC_justified_results_730.csv"
 START_INDEX = 0
-NUM_ROWS =500 #750
-NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
+NUM_ROWS = 750 #750
+NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 healthFC_data = get_healthfc_data()
+# healthFC_data = get_failed_healtfc_data()
 claims = healthFC_data["claims"]
 label_map = {0: "True", 1: "NEI", 2: "False",
              "0": "True", "1": "NEI", "2": "False"}
@@ -40,6 +44,8 @@ if not healthFC_path.exists():
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(healthFC_path)
 print("Dataframe loaded successfully. Starting justification process...")
+
+dataframe = dataframe[dataframe["Frase"].isin(claims)].reset_index(drop=True)
 
 if NEW_JUSTIFICATION or not justificated_outpath.exists():
     dfj = justify_dataframe(dataframe, start_index=START_INDEX, num_rows=NUM_ROWS, llm_model=LLM_MODEL)
@@ -74,15 +80,10 @@ true_labels_dataframe = pd.DataFrame({
 source_dataframe = dataframe.merge(true_labels_dataframe, on="Frase", how="left", validate="one_to_one")
 final_dataframe = source_dataframe.merge(justified_rows, left_on="Frase", right_on="Claim", how="inner", validate="one_to_one")
 
-final_dataframe["True Label"] = final_dataframe["True Label"].replace(
-    r"^\s*$", pd.NA, regex=True
-)
-missing_labels = final_dataframe["True Label"].isna()
-missing_count = int(missing_labels.sum())
-if missing_count:
-    print(f"Count of missing 'True Label' values: {missing_count}")
-    final_dataframe = final_dataframe.loc[~missing_labels].copy()
-    print(f"Removed {missing_count} rows with missing 'True Label' values.")
+if final_dataframe["True Label"].isna().any():
+    missing = final_dataframe["True Label"].isna().sum()
+    print(f"Removing {missing} rows with missing 'True Label'.")
+    final_dataframe = final_dataframe.dropna(subset=["True Label"]).copy()
 
 final_dataframe = final_dataframe.rename(columns={
     "Predicted label": "Predicted Label",
@@ -98,11 +99,11 @@ final_dataframe = final_dataframe.rename(columns={
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
 
 # -------------------------------------------- JUSTIFICATION METRICS ------------------------------------------- #
-precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
 precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
 recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
 f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
 
 print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
 print(f"Precision per class: {precision_for_class}")
@@ -113,10 +114,15 @@ print(f"F1 per class: {f1_for_class}")
 print("--------------------------------------------------------------------------------------------------------------")
 
 # -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
+device = 0 if torch.cuda.is_available() else -1
+model_name = "MoritzLaurer/deberta-v3-large-zeroshot-v1.1-all-33"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tokenizer=tokenizer, device=device)
+
 results = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["True", "False", "NEI"])
+        validity = generate_justification(row, classes=["True", "NEI", "False"], zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")
@@ -147,17 +153,17 @@ df.to_csv(DATA_PATH / f"{final_result_name}.csv", index=False)
 df["label"] = df["label"].astype("string").str.strip().str.lower()
 df["True Label"] = df["True Label"].astype("string").str.strip().str.lower()
 eval_df = df[
-    df["True Label"].isin(["true", "false", "nei"])
-    & df["label"].isin(["true", "false", "nei"])
+    df["True Label"].isin(["true", "nei", "false"])
+    & df["label"].isin(["true", "nei", "false"])
 ]
 if eval_df.empty:
     raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
-precision_per_class = precision_score(eval_df['True Label'], eval_df['label'], labels=["true", "false", "nei"], average=None)
+precision_per_class = precision_score(eval_df['True Label'], eval_df['label'], labels=["true", "nei", "false"], average=None)
 precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
 f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
-f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["true", "false", "nei"], average=None)
+f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["true", "nei", "false"], average=None)
 
 print("--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------")
 print(f"Precision per class: {precision_per_class}")
