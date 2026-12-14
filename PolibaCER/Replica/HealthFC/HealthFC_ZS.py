@@ -23,6 +23,7 @@ justificated_outpath = DATA_PATH / "HealthFC_justified_results_730.csv"
 START_INDEX = 0
 NUM_ROWS = 750 #750
 NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
+EXLCUDE_NEI = True
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 healthFC_data = get_healthfc_data()
@@ -52,6 +53,10 @@ if NEW_JUSTIFICATION or not justificated_outpath.exists():
 else:
     print(f"Loading existing justified dataframe from {justificated_outpath}...")
     dfj = pd.read_csv(justificated_outpath)
+
+if EXLCUDE_NEI:
+    dfj = dfj[dfj["Predicted label"].astype("string").str.strip().str.lower() != "nei"]
+    print("Excluding rows with 'Predicted label' as 'NEI' from the justified dataframe.")
 
 # pulire il dataframe da righe con valori inutilizzabili
 predicted_labels = dfj["Predicted label"].astype("string").str.strip().str.lower()
@@ -120,9 +125,10 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tokenizer=tokenizer, device=device)
 
 results = []
+classes = ["True", "False", "NEI"] if not EXLCUDE_NEI else ["True", "False"]
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["True", "NEI", "False"], zeroshot_classifier=zeroshot_classifier)
+        validity = generate_justification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")

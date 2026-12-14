@@ -64,7 +64,7 @@ def justify_dataframe(dataframe, start_index=0, num_rows=2, llm_model="bartowski
         # Costruisci il prompt template con query e results prelevati
         prompt_template = f'''[INST]  <<SYS>>
 
-        You are a helpful, respectful and honest Doctor. Always answer as helpfully as possible using the context text provided. Try to give an explanation based on "{results}" to the question "{query}". elaborate the context to generate a new information.
+        You are a helpful, respectful and honest Doctor. Always answer as helpfully as possible using the context text provided. Try to give an explanation based on "results" to the question "query". elaborate the context to generate a new information.
 
         Use only the knowledge in results to answer.
 

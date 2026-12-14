@@ -1,8 +1,11 @@
 ﻿import re
 from pathlib import Path
 import pandas as pd
+import torch
 from huggingface_hub.utils import tqdm
 from sklearn.metrics import precision_score, recall_score, f1_score
+from transformers import pipeline, AutoTokenizer
+
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.SciFact.Dense_Retriver import search_top_k_sentences, load_dense_retrive_results
 from PolibaCER.Replica.SciFact.DataCreator.DatasetMaker import get_scifact_data
@@ -19,6 +22,7 @@ LLM_MODEL = "gemini-3.5-flash-lite"
 START_INDEX = 0
 NUM_ROWS = 760
 NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
+EXLCUDE_NEI = True
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 train_data, val_data, test_data = get_scifact_data()
@@ -56,31 +60,41 @@ else:
     print(f"Loading existing justified dataframe from {justificated_outpath}...")
     dfj = pd.read_csv(justificated_outpath)
 
-# pulire il dataframe da righe con valori inutilizzabili
-dfj = dfj.dropna(subset=["Predicted label"])
-dfj = dfj[
-    ~dfj["Predicted label"].astype("string")
-    .str.strip()
-    .str.lower()
-    .isin(["", "nan", "none", "<na>"])
-]
+true_labels_dataframe = pd.DataFrame({
+    "Frase": claims,
+    "True Label": true_labels,
+}).drop_duplicates(subset="Frase", keep="first")
 
-# Save the justified dataframe to a CSV file
-dfj.to_csv(justificated_outpath, index=False)
-print(f"Justified dataframe saved to {justificated_outpath}")
+if EXLCUDE_NEI:
+    nei_claims = true_labels_dataframe.loc[
+        true_labels_dataframe["True Label"] == "NEI", "Frase"
+    ]
+    dfj = dfj.loc[~dfj["Claim"].isin(nei_claims)]
+    dfj = dfj[
+        dfj["Predicted label"].astype("string").str.strip().str.lower() != "nei"
+    ]
+    print("Excluding claims with True Label or Predicted label 'NEI' from dfj.")
+
+# pulire il dataframe da righe con valori inutilizzabili
+predicted_labels = dfj["Predicted label"].astype("string").str.strip().str.lower()
+failed_mask = predicted_labels.isna() | predicted_labels.isin(["", "nan", "none", "<na>"])
+
+failed_justification = dfj.loc[failed_mask].copy()
+failed_justification.to_csv(DATA_PATH / "failed_justification.csv", index=False)
+
+dfj = dfj.loc[~failed_mask].copy()
+dfj = dfj.drop_duplicates(subset=["Claim"], keep="first").reset_index(drop=True)
+
+if not EXLCUDE_NEI:
+    # Save the justified dataframe to a CSV file
+    dfj.to_csv(justificated_outpath, index=False)
+    print(f"Justified dataframe saved to {justificated_outpath}")
 
 # --------------------------------------------- FINAL DATAFRAME ------------------------------------------- #
 justified_rows = dfj.loc[
     dfj["Justification"].notna()
     & dfj["Justification"].astype(str).str.strip().ne("")
 ].copy()
-
-
-true_labels_dataframe = pd.DataFrame({
-    "Frase": claims,
-    "True Label": true_labels,
-})
-true_labels_dataframe = true_labels_dataframe.drop_duplicates(subset="Frase", keep="first")
 
 source_dataframe = dataframe.merge(true_labels_dataframe, on="Frase", how="left", validate="one_to_one")
 final_dataframe = source_dataframe.merge(justified_rows, left_on="Frase", right_on="Claim", how="inner", validate="one_to_one")
@@ -89,10 +103,6 @@ if final_dataframe["True Label"].isna().any():
     missing = final_dataframe["True Label"].isna().sum()
     print(f"Removing {missing} rows with missing 'True Label'.")
     final_dataframe = final_dataframe.dropna(subset=["True Label"]).copy()
-
-# final_dataframe["True Label"] = (
-#     final_dataframe["True Label"].astype("string").str.strip().str.capitalize()
-# )
 
 final_dataframe = final_dataframe.rename(columns={
     "Predicted label": "Predicted Label",
@@ -108,26 +118,33 @@ final_dataframe = final_dataframe.rename(columns={
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
 
 # -------------------------------------------- JUSTIFICATION METRICS ------------------------------------------- #
-precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
-precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+if not EXLCUDE_NEI:
+    precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
+    precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "False", "NEI"], average=None)
 
-print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
-print(f"Precision per class: {precision_for_class}")
-print(f"Precision: {precision:.4f}")
-print(f"Recall: {recall:.4f}")
-print(f"F1 Score: {f1:.4f}")
-print(f"F1 per class: {f1_for_class}")
-print("--------------------------------------------------------------------------------------------------------------")
+    print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
+    print(f"Precision per class: {precision_for_class}")
+    print(f"Precision: {precision:.4f}")
+    print(f"Recall: {recall:.4f}")
+    print(f"F1 Score: {f1:.4f}")
+    print(f"F1 per class: {f1_for_class}")
+    print("--------------------------------------------------------------------------------------------------------------")
 
 
 # -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
+device = 0 if torch.cuda.is_available() else -1
+model_name = "MoritzLaurer/deberta-v3-large-zeroshot-v1.1-all-33"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tokenizer=tokenizer, device=device)
+
 results = []
+classes = ["True", "False", "NEI"] if not EXLCUDE_NEI else ["True", "False"]
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["True", "False", "NEI"])
+        validity = generate_justification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")
@@ -164,11 +181,12 @@ eval_df = df[
 if eval_df.empty:
     raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
-precision_per_class = precision_score(eval_df["True Label"], eval_df["label"], labels=["true", "false", "nei"], average=None, zero_division=0)
+labels = ["true", "false", "nei"] if not EXLCUDE_NEI else ["true", "false"]
+precision_per_class = precision_score(eval_df["True Label"], eval_df["label"], labels=labels, average=None, zero_division=0)
 precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro", zero_division=0)
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
 f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
-f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["true", "false", "nei"], average=None)
+f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=labels, average=None)
 
 print("--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------")
 print(f"Precision per class: {precision_per_class}")
