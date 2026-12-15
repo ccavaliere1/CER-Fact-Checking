@@ -104,19 +104,20 @@ final_dataframe = final_dataframe.rename(columns={
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
 
 # -------------------------------------------- JUSTIFICATION METRICS ------------------------------------------- #
-precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
-precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
-f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
+if not EXLCUDE_NEI:
+    precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
+    precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    f1 = f1_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
+    f1_for_class = f1_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
 
-print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
-print(f"Precision per class: {precision_for_class}")
-print(f"Precision: {precision:.4f}")
-print(f"Recall: {recall:.4f}")
-print(f"F1 Score: {f1:.4f}")
-print(f"F1 per class: {f1_for_class}")
-print("--------------------------------------------------------------------------------------------------------------")
+    print("--------------------------------------------- JUSTIFICATION METRICS -------------------------------------------")
+    print(f"Precision per class: {precision_for_class}")
+    print(f"Precision: {precision:.4f}")
+    print(f"Recall: {recall:.4f}")
+    print(f"F1 Score: {f1:.4f}")
+    print(f"F1 per class: {f1_for_class}")
+    print("--------------------------------------------------------------------------------------------------------------")
 
 # -------------------------------------------- ZERO-SHOT CLASIFICATION ------------------------------------------- #
 device = 0 if torch.cuda.is_available() else -1
@@ -165,11 +166,12 @@ eval_df = df[
 if eval_df.empty:
     raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
-precision_per_class = precision_score(eval_df['True Label'], eval_df['label'], labels=["true", "nei", "false"], average=None)
-precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro")
+labels = ["true", "false", "nei"] if not EXLCUDE_NEI else ["true", "false"]
+precision_per_class = precision_score(eval_df["True Label"], eval_df["label"], labels=labels, average=None, zero_division=0)
+precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro", zero_division=0)
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")
 f1 = f1_score(eval_df["True Label"], eval_df["label"], average="macro")
-f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=["true", "nei", "false"], average=None)
+f1_per_class = f1_score(eval_df['True Label'], eval_df['label'], labels=labels, average=None)
 
 print("--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------")
 print(f"Precision per class: {precision_per_class}")

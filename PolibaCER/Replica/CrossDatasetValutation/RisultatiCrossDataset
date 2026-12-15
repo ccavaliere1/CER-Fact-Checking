@@ -1,0 +1,72 @@
+﻿------- HEALTHFC ZERO SHOT
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.36263736 0.40277778]
+Precision: 0.2551
+Recall: 0.4485
+F1 Score: 0.3089
+F1 per class: [0.52380952 0.40277778]
+--------------------------------------------------------------------------------------------------------------
+
+------- BIOASQ ZERO SHOT
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.95517241 0.8015873 ]
+Precision: 0.8784
+Recall: 0.8760
+F1 Score: 0.8772
+F1 per class: [0.95599655 0.79841897]
+--------------------------------------------------------------------------------------------------------------
+
+------- SCIFACT ZERO SHOT
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.89545455 0.8046875 ]
+Precision: 0.5667
+Recall: 0.5856
+F1 Score: 0.5758
+F1 per class: [0.89342404 0.8340081 ]
+--------------------------------------------------------------------------------------------------------------
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------ TRAINING METRICS ------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------
+
+----------- BIOASQ TRAINING METRICS ---------------
+Test set evaluation metrics (BioASQ): {'eval_loss': 0.1648343801498413, 'eval_precision': 0.983739837398374,
+'eval_recall': 0.9230769230769231, 'eval_f1': 0.9500688705234159, 'eval_runtime': 7.7481,
+'eval_samples_per_second': 18.714, 'eval_steps_per_second': 9.422, 'epoch': 5.0}
+
+Test set evaluation metrics (HealthFC): {'eval_loss': 1.3148252964019775, 'eval_precision': 0.7708333333333333,
+'eval_recall': 0.631547619047619, 'eval_f1': 0.6140988372093024, 'eval_runtime': 0.6708,
+'eval_samples_per_second': 87.951, 'eval_steps_per_second': 44.721, 'epoch': 5.0}
+
+Test set evaluation metrics (SciFact): {'eval_loss': 0.4041712284088135, 'eval_precision': 0.8792270531400965,
+'eval_recall': 0.8398268398268398, 'eval_f1': 0.8545454545454545, 'eval_runtime': 1.0955,
+'eval_samples_per_second': 87.633, 'eval_steps_per_second': 43.816, 'epoch': 5.0}
+
+---------- HealthFC TRAINING METRICS ----------
+Test set evaluation metrics (HealthFC): {'eval_loss': 0.8324944376945496, 'eval_precision': 0.39537534603484775,
+'eval_recall': 0.48583959899749374, 'eval_f1': 0.43561541339319115, 'eval_runtime': 8.9095,
+'eval_samples_per_second': 15.152, 'eval_steps_per_second': 7.632, 'epoch': 5.0}
+
+Test set evaluation metrics (BioASQ): {'eval_loss': 0.5222708582878113, 'eval_precision': 0.735120511559272,
+'eval_recall': 0.8089851325145443, 'eval_f1': 0.7594026548672566, 'eval_runtime': 1.6589,
+'eval_samples_per_second': 87.41, 'eval_steps_per_second': 44.006, 'epoch': 5.0}
+
+Test set evaluation metrics (SciFact): {'eval_loss': 0.6424936652183533, 'eval_precision': 0.6704545454545454,
+'eval_recall': 0.6875901875901875, 'eval_f1': 0.6516767454645409, 'eval_runtime': 1.0987,
+'eval_samples_per_second': 87.379, 'eval_steps_per_second': 43.689, 'epoch': 5.0}
+
+---------- SciFact TRAINING METRICS ----------
+Test set evaluation metrics (SciFact): {'eval_loss': 1.254129409790039, 'eval_precision': 0.7596851365951536,
+'eval_recall': 0.7582972582972584, 'eval_f1': 0.757678479712378, 'eval_runtime': 9.9294,
+'eval_samples_per_second': 15.308, 'eval_steps_per_second': 7.654, 'epoch': 5.0}
+
+Test set evaluation metrics (BioASQ): {'eval_loss': 0.18545204401016235, 'eval_precision': 0.9722222222222222,
+'eval_recall': 0.8653846153846154, 'eval_f1': 0.9079365079365079, 'eval_runtime': 1.7196,
+'eval_samples_per_second': 84.32, 'eval_steps_per_second': 42.451, 'epoch': 4.97}
+
+Test set evaluation metrics (HealthFC): {'eval_loss': 0.7918189167976379, 'eval_precision': 0.736734693877551,
+'eval_recall': 0.638095238095238, 'eval_f1': 0.6281512605042017, 'eval_runtime': 0.6934,
+'eval_samples_per_second': 85.086, 'eval_steps_per_second': 43.264, 'epoch': 4.97}

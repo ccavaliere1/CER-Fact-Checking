@@ -1,4 +1,4 @@
-﻿27GB Pubmed landscape - GEMINI 3.5 FLASH LITE 730 CASI -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
+﻿GEMINI 3.5 FLASH LITE 730 CASI -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
 --------------------------------------------- JUSTIFICATION METRICS -------------------------------------------
 Precision per class: [0.36827957 0.69198312 0.4375    ]
 Precision: 0.4993
@@ -17,3 +17,4 @@ F1 per class: [0.43573668 0.26984127 0.30392157]
 --------------------------------------------------------------------------------------------------------------
 
 F1 FINALE: 0.3365
+
