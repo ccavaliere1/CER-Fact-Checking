@@ -3,7 +3,7 @@
     return str(text).replace("{", "{{").replace("}", "}}")
 
 
-def generate_justification(row, classes=None, zeroshot_classifier=None):
+def generate_classification(row, classes=None, zeroshot_classifier=None):
     if classes is None:
         classes = ["True", "False", "NEI"]
 

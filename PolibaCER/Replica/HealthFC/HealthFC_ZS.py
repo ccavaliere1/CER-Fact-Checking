@@ -9,7 +9,7 @@ from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.HealthFC.DataCreator.DatasetMaker import get_healthfc_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
-from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
+from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_classification
 from PolibaCER.Replica.HealthFC.data.Results.failed_extractor import get_failed_healtfc_data
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
@@ -129,7 +129,7 @@ results = []
 classes = ["True", "False", "NEI"] if not EXLCUDE_NEI else ["True", "False"]
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
+        validity = generate_classification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")

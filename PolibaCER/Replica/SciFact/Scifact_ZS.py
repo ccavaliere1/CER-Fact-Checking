@@ -9,7 +9,7 @@ from transformers import pipeline, AutoTokenizer
 from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.SciFact.Dense_Retriver import search_top_k_sentences, load_dense_retrive_results
 from PolibaCER.Replica.SciFact.DataCreator.DatasetMaker import get_scifact_data
-from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
+from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_classification
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 scifact_path = DATA_PATH / "Scifact_k20_sentences.csv"
@@ -144,7 +144,7 @@ results = []
 classes = ["True", "False", "NEI"] if not EXLCUDE_NEI else ["True", "False"]
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
+        validity = generate_classification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")

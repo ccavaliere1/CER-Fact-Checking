@@ -10,7 +10,7 @@ from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.BioASQ.DataCreator.DatasetMaker import get_bioasq_data
 from PolibaCER.Replica.BioASQ.data.Results.failed_extractor import get_failed_bioasq_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
-from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_justification
+from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_classification
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
@@ -109,7 +109,7 @@ zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tok
 results = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["yes", "no"], zeroshot_classifier=zeroshot_classifier)
+        validity = generate_classification(row, classes=["yes", "no"], zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")
