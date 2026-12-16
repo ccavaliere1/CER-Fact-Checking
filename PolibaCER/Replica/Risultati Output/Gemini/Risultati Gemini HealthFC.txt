@@ -47,6 +47,19 @@ Test set evaluation metrics: {'eval_loss': 0.8324944376945496, 'eval_precision':
 
 TRAINING BERT UNCASED - FINAL F1 SCORE: 0.4835
 --------------------------------------------------------------------------------------------------------------
+----------------------- WITH LEARNING RATE 2e-5 -> FINAL F1 SCORE: 0.2401
+{'eval_loss': 0.9985107183456421, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.5134, 'eval_samples_per_second': 89.201, 'eval_steps_per_second': 11.233, 'epoch': 0.98}
+{'eval_loss': 0.96595299243927, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.5224, 'eval_samples_per_second': 88.675, 'eval_steps_per_second': 11.167, 'epoch': 2.0}
+{'eval_loss': 0.9560811519622803, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.5034, 'eval_samples_per_second': 89.797, 'eval_steps_per_second': 11.308, 'epoch': 2.98}
+100%|██████████| 17/17 [00:01<00:00, 12.16it/s]
+{'eval_loss': 0.967572808265686, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.4628, 'eval_samples_per_second': 92.287, 'eval_steps_per_second': 11.621, 'epoch': 4.0}
+100%|██████████| 17/17 [00:01<00:00, 11.97it/s]
+{'eval_loss': 0.943272590637207, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.4796, 'eval_samples_per_second': 91.239, 'eval_steps_per_second': 11.489, 'epoch': 4.9}
+100%|██████████| 125/125 [01:17<00:00,  1.61it/s]
+{'train_runtime': 77.5677, 'train_samples_per_second': 25.977, 'train_steps_per_second': 1.611, 'train_loss': 0.925155517578125, 'epoch': 4.9}
+100%|██████████| 17/17 [00:01<00:00, 12.52it/s]
+Test set evaluation metrics: {'eval_loss': 0.9892865419387817, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.4451, 'eval_samples_per_second': 93.421, 'eval_steps_per_second': 11.764, 'epoch': 4.9}
+
 ----------------------- WITH LEARNING RATE 4e-5 -> FINAL F1 SCORE: 0.4835
 100%|██████████| 17/17 [00:01<00:00, 12.02it/s]
 {'eval_loss': 0.9855514168739319, 'eval_precision': 0.18765432098765433, 'eval_recall': 0.3333333333333333, 'eval_f1': 0.2401263823064771, 'eval_runtime': 1.4655, 'eval_samples_per_second': 92.12, 'eval_steps_per_second': 11.6, 'epoch': 0.98}
