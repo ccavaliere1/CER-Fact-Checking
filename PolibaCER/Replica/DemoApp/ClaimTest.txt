@@ -1,0 +1,3 @@
+﻿NEI - The common cold is caused by a virus that circulates in the air.
+TRUE - Drinking at least 1.5–2 liters of water a day supports kidney function and helps prevent the formation of stones in individuals who are predisposed to them.
+FALSE - Does Enzastaurin improve survival of glioblastoma patients?
