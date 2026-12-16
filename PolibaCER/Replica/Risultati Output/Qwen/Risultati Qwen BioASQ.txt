@@ -1,0 +1,61 @@
+﻿QWEN
+
+ZERO SHOT - FINAL F1 SCORE: 0.8096
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.92446634 0.72807018]
+Precision: 0.8263
+Recall: 0.7956
+F1 Score: 0.8096
+F1 per class: [0.93599335 0.68312757]
+--------------------------------------------------------------------------------------------------------------
+
+TRAINING DEBERTA - FINAL F1 SCORE: 0.8805
+--------------------------------------------------------------------------------------------------------------
+{'eval_loss': 0.32697436213493347, 'eval_precision': 0.89247311827957, 'eval_recall': 0.8682219419924337, 'eval_f1': 0.8796747967479674, 'eval_runtime': 8.139, 'eval_samples_per_second': 18.184, 'eval_steps_per_second': 9.092, 'epoch': 1.0}
+100%|██████████| 74/74 [00:07<00:00,  9.29it/s]
+{'eval_loss': 0.3107105493545532, 'eval_precision': 0.8970753655793026, 'eval_recall': 0.8338587641866331, 'eval_f1': 0.8608903699906008, 'eval_runtime': 8.0731, 'eval_samples_per_second': 18.333, 'eval_steps_per_second': 9.166, 'epoch': 2.0}
+100%|██████████| 74/74 [00:07<00:00,  9.30it/s]
+{'eval_loss': 0.39960813522338867, 'eval_precision': 0.875609756097561, 'eval_recall': 0.8641235813366961, 'eval_f1': 0.8697078831532613, 'eval_runtime': 8.0723, 'eval_samples_per_second': 18.334, 'eval_steps_per_second': 9.167, 'epoch': 3.0}
+100%|██████████| 74/74 [00:07<00:00,  9.29it/s]
+{'eval_loss': 0.38150230050086975, 'eval_precision': 0.8833543505674653, 'eval_recall': 0.8833543505674653, 'eval_f1': 0.8833543505674653, 'eval_runtime': 8.0667, 'eval_samples_per_second': 18.347, 'eval_steps_per_second': 9.174, 'epoch': 4.0}
+{'loss': 0.2903, 'learning_rate': 1.9819819819819822e-06, 'epoch': 4.5}
+100%|██████████| 74/74 [00:07<00:00,  9.30it/s]
+{'eval_loss': 0.3434567451477051, 'eval_precision': 0.8996747967479675, 'eval_recall': 0.887452711223203, 'eval_f1': 0.8933973589435774, 'eval_runtime': 8.0614, 'eval_samples_per_second': 18.359, 'eval_steps_per_second': 9.18, 'epoch': 5.0}
+100%|██████████| 555/555 [27:06<00:00,  2.93s/it]
+{'train_runtime': 1626.1751, 'train_samples_per_second': 1.362, 'train_steps_per_second': 0.341, 'train_loss': 0.2748021306218328, 'epoch': 5.0}
+100%|██████████| 74/74 [00:07<00:00,  9.45it/s]
+Test set evaluation metrics: {'eval_loss': 0.54206383228302, 'eval_precision': 0.858147229114971, 'eval_recall': 0.9095208070617906, 'eval_f1': 0.8804962196285693, 'eval_runtime': 8.0033, 'eval_samples_per_second': 18.492, 'eval_steps_per_second': 9.246, 'epoch': 5.0}
+--------------------------------------------------------------------------------------------------------------
+
+TRAINING BERT UNCASED - FINAL F1 SCORE: 0.8508
+--------------------------------------------------------------------------------------------------------------
+{'eval_loss': 0.45859959721565247, 'eval_precision': 0.41216216216216217, 'eval_recall': 0.5, 'eval_f1': 0.45185185185185184, 'eval_runtime': 1.65, 'eval_samples_per_second': 89.699, 'eval_steps_per_second': 11.515, 'epoch': 1.0}
+100%|██████████| 19/19 [00:01<00:00, 12.52it/s]
+{'eval_loss': 0.36472710967063904, 'eval_precision': 0.7327330749943013, 'eval_recall': 0.8218789407313998, 'eval_f1': 0.7588476829824675, 'eval_runtime': 1.6295, 'eval_samples_per_second': 90.826, 'eval_steps_per_second': 11.66, 'epoch': 2.0}
+100%|██████████| 19/19 [00:01<00:00, 12.72it/s]
+{'eval_loss': 0.23739337921142578, 'eval_precision': 0.9426764585883313, 'eval_recall': 0.8420554854981084, 'eval_f1': 0.8820717131474104, 'eval_runtime': 1.6161, 'eval_samples_per_second': 91.581, 'eval_steps_per_second': 11.757, 'epoch': 3.0}
+100%|██████████| 19/19 [00:01<00:00, 12.78it/s]
+{'eval_loss': 0.3265126347541809, 'eval_precision': 0.7880952380952382, 'eval_recall': 0.805170239596469, 'eval_f1': 0.7961432506887052, 'eval_runtime': 1.6111, 'eval_samples_per_second': 91.861, 'eval_steps_per_second': 11.793, 'epoch': 4.0}
+100%|██████████| 19/19 [00:01<00:00, 12.65it/s]
+{'eval_loss': 0.27146029472351074, 'eval_precision': 0.88984375, 'eval_recall': 0.8146279949558638, 'eval_f1': 0.8455652173913043, 'eval_runtime': 1.637, 'eval_samples_per_second': 90.407, 'eval_steps_per_second': 11.606, 'epoch': 5.0}
+{'train_runtime': 83.8912, 'train_samples_per_second': 26.403, 'train_steps_per_second': 1.669, 'train_loss': 0.2972775595528739, 'epoch': 5.0}
+100%|██████████| 19/19 [00:01<00:00, 12.58it/s]
+Test set evaluation metrics: {'eval_loss': 0.24414114654064178, 'eval_precision': 0.8773448773448773, 'eval_recall': 0.8297604035308953, 'eval_f1': 0.8508064516129032, 'eval_runtime': 1.607, 'eval_samples_per_second': 92.095, 'eval_steps_per_second': 11.823, 'epoch': 5.0}
+--------------------------------------------------------------------------------------------------------------
+
+TRAINING PUBMED BERT - FINAL F1 SCORE: 0.8771
+--------------------------------------------------------------------------------------------------------------
+{'eval_loss': 0.43205156922340393, 'eval_precision': 0.41216216216216217, 'eval_recall': 0.5, 'eval_f1': 0.45185185185185184, 'eval_runtime': 0.4076, 'eval_samples_per_second': 363.065, 'eval_steps_per_second': 46.61, 'epoch': 1.0}
+100%|██████████| 19/19 [00:00<00:00, 52.94it/s]
+{'eval_loss': 0.3370628356933594, 'eval_precision': 0.7077001013171226, 'eval_recall': 0.5646279949558638, 'eval_f1': 0.573683604101855, 'eval_runtime': 0.3875, 'eval_samples_per_second': 381.981, 'eval_steps_per_second': 49.038, 'epoch': 2.0}
+100%|██████████| 19/19 [00:00<00:00, 59.15it/s]
+{'eval_loss': 0.27522051334381104, 'eval_precision': 0.8970753655793026, 'eval_recall': 0.8338587641866331, 'eval_f1': 0.8608903699906008, 'eval_runtime': 0.3546, 'eval_samples_per_second': 417.422, 'eval_steps_per_second': 53.588, 'epoch': 3.0}
+100%|██████████| 19/19 [00:00<00:00, 56.33it/s]
+{'eval_loss': 0.2904452383518219, 'eval_precision': 0.8229262320171411, 'eval_recall': 0.8325977301387137, 'eval_f1': 0.8276263685068717, 'eval_runtime': 0.3708, 'eval_samples_per_second': 399.158, 'eval_steps_per_second': 51.243, 'epoch': 4.0}
+100%|██████████| 19/19 [00:00<00:00, 53.81it/s]
+{'eval_loss': 0.2690884470939636, 'eval_precision': 0.8773448773448773, 'eval_recall': 0.8297604035308953, 'eval_f1': 0.8508064516129032, 'eval_runtime': 0.3864, 'eval_samples_per_second': 383.034, 'eval_steps_per_second': 49.173, 'epoch': 5.0}
+100%|██████████| 140/140 [00:26<00:00,  5.22it/s]
+{'train_runtime': 26.8152, 'train_samples_per_second': 82.602, 'train_steps_per_second': 5.221, 'train_loss': 0.2663736615862165, 'epoch': 5.0}
+100%|██████████| 19/19 [00:00<00:00, 58.81it/s]
+Test set evaluation metrics: {'eval_loss': 0.2034524381160736, 'eval_precision': 0.8625036221385105, 'eval_recall': 0.8943883984867591, 'eval_f1': 0.8771784232365145, 'eval_runtime': 0.3426, 'eval_samples_per_second': 431.996, 'eval_steps_per_second': 55.459, 'epoch': 5.0}
+--------------------------------------------------------------------------------------------------------------

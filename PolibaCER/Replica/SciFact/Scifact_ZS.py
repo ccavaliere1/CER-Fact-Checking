@@ -15,14 +15,14 @@ DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 scifact_path = DATA_PATH / "Scifact_k20_sentences.csv"
 final_result_name = "Scifact_ZS_final_results"
 justificated_outpath = DATA_PATH / "Scifact_justified_results_760.csv"
-# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "gemini-3.5-flash-lite"
 START_INDEX = 0
 NUM_ROWS = 760
-NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
-EXLCUDE_NEI = True
+NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
+EXLCUDE_NEI = False
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 train_data, val_data, test_data = get_scifact_data()
@@ -42,7 +42,7 @@ for label in train_data["labels"]:
         raise ValueError(f"Etichetta SciFact non riconosciuta: {label!r}")
     true_labels.append(label_mapping[normalized_label])
 
-# -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
+# -------------------------------------------- LOAD DENSE RETRIVER RESULTS ------------------------------------------- #
 dr_results = load_dense_retrive_results("SciFact")
 
 # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #

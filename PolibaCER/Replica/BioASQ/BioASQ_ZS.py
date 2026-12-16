@@ -16,10 +16,10 @@ DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
 final_result_name = "BioASQ_ZS_final_results"
 justificated_outpath = DATA_PATH / "BioASQ_justified_results_744.csv"
-# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "gemini-3.5-flash-lite"
 # LLM_MODEL = "ERROR-TEST"
 START_INDEX = 0
 NUM_ROWS = 745
@@ -109,7 +109,7 @@ zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tok
 results = []
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
-        validity = generate_justification(row, classes=["True", "False", "NEI"], zeroshot_classifier=zeroshot_classifier)
+        validity = generate_justification(row, classes=["yes", "no"], zeroshot_classifier=zeroshot_classifier)
         output_string = f"row {idx}: {validity}"
         results.append(output_string)
         file.write(output_string + "\n")

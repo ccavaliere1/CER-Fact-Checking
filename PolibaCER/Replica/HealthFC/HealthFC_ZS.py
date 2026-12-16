@@ -15,15 +15,15 @@ from PolibaCER.Replica.HealthFC.data.Results.failed_extractor import get_failed_
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 healthFC_path = DATA_PATH / "HealthFC_k20_sentences.csv"
 final_result_name = "HealthFC_ZS_final_results"
-# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "gemini-3.5-flash-lite"
 justificated_outpath = DATA_PATH / "HealthFC_justified_results_730.csv"
 START_INDEX = 0
-NUM_ROWS = 750 #750
+NUM_ROWS = 745 #745
 NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
-EXLCUDE_NEI = True
+EXLCUDE_NEI = False
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 healthFC_data = get_healthfc_data()

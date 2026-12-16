@@ -1,4 +1,31 @@
------ MoritzLaurer/deberta-v3-large-zeroshot-v1.1-all-33
+GEMINI
+
+
+
+GEMINI 3.5 FLASH LITE 472 CASI (1.5M landscape) -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.94871795 0.26712329]
+Precision: 0.6079
+Recall: 0.7218
+F1 Score: 0.6080
+F1 per class: [0.82797203 0.3880597 ]
+--------------------------------------------------------------------------------------------------------------
+
+27GB Pubmed landscape - GEMINI 3.5 FLASH LITE 722 CASI -> LLM JUSTIFICATION [TRUE, FALSE, NEI]
+ZERO SHOOT DEBERTA - FINAL F1 SCORE: 0.8772
+--------------------------------------------- CLASSIFICATION METRICS -------------------------------------------
+Precision per class: [0.95517241 0.8015873 ]
+Precision: 0.8784
+Recall: 0.8760
+F1 Score: 0.8772
+F1 per class: [0.95599655 0.79841897]
+--------------------------------------------------------------------------------------------------------------
+
+
+
+
+TRAINING DEBERTA - FINAL F1 SCORE: 0.9500
+--------------------------------------------------------------------------------------------------------------
 100%|██████████| 73/73 [00:09<00:00,  7.73it/s]
 {'eval_loss': 0.33287665247917175, 'eval_precision': 0.9261143410852712, 'eval_recall': 0.7842598577892695, 'eval_f1': 0.8329493087557605, 'eval_runtime': 9.5456, 'eval_samples_per_second': 15.19, 'eval_steps_per_second': 7.648, 'epoch': 1.0}
 100%|██████████| 73/73 [00:07<00:00,  9.20it/s]
@@ -13,17 +40,19 @@
 {'train_runtime': 1302.5298, 'train_samples_per_second': 1.658, 'train_steps_per_second': 0.415, 'train_loss': 0.206002531669758, 'epoch': 5.0}
 100%|██████████| 73/73 [00:07<00:00,  9.56it/s]
 Test set evaluation metrics: {'eval_loss': 0.1648343801498413, 'eval_precision': 0.983739837398374, 'eval_recall': 0.9230769230769231, 'eval_f1': 0.9500688705234159, 'eval_runtime': 7.7481, 'eval_samples_per_second': 18.714, 'eval_steps_per_second': 9.422, 'epoch': 5.0}
+--------------------------------------------------------------------------------------------------------------
 
-F1 FINALE: 0.9500
 
 
------ BERT BASE UNCASED
------------------------- WITH LEARNING RATE 2e-5
+
+
+
+TRAINING BERT UNCASED - FINAL F1 SCORE: 0.9079
+--------------------------------------------------------------------------------------------------------------
+------------------------ WITH LEARNING RATE 2e-5 -> FINAL F1 SCORE: 0.4507
 Test set evaluation metrics: {'eval_loss': 0.46920377016067505, 'eval_precision': 0.4103448275862069, 'eval_recall': 0.5, 'eval_f1': 0.45075757575757575, 'eval_runtime': 1.5155, 'eval_samples_per_second': 95.679, 'eval_steps_per_second': 12.537, 'epoch': 5.0}
 
-F1 FINALE: 0.4507
-
------------------------ WITH LEARNING RATE 4e-5
+----------------------- WITH LEARNING RATE 4e-5 -> FINAL F1 SCORE: 0.9079
 100%|██████████| 19/19 [00:01<00:00, 12.10it/s]
 {'eval_loss': 0.47007229924201965, 'eval_precision': 0.4103448275862069, 'eval_recall': 0.5, 'eval_f1': 0.45075757575757575, 'eval_runtime': 1.5687, 'eval_samples_per_second': 92.432, 'eval_steps_per_second': 12.112, 'epoch': 1.0}
 100%|██████████| 19/19 [00:01<00:00, 12.13it/s]
@@ -37,9 +66,13 @@ F1 FINALE: 0.4507
 {'train_runtime': 80.3689, 'train_samples_per_second': 26.876, 'train_steps_per_second': 1.68, 'train_loss': 0.4175586559154369, 'epoch': 5.0}
 100%|██████████| 19/19 [00:01<00:00, 13.24it/s]
 Test set evaluation metrics: {'eval_loss': 0.17442408204078674, 'eval_precision': 0.9722222222222222, 'eval_recall': 0.8653846153846154, 'eval_f1': 0.9079365079365079, 'eval_runtime': 1.5201, 'eval_samples_per_second': 95.389, 'eval_steps_per_second': 12.499, 'epoch': 5.0}
+--------------------------------------------------------------------------------------------------------------
 
-F1 FINALE: 0.9079
 
+
+
+TRAINING PubMedBERT - FINAL F1 SCORE: 0.9275
+--------------------------------------------------------------------------------------------------------------
 ---- microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
 100%|██████████| 19/19 [00:00<00:00, 61.57it/s]
 {'eval_loss': 0.42981967329978943, 'eval_precision': 0.4103448275862069, 'eval_recall': 0.5, 'eval_f1': 0.45075757575757575, 'eval_runtime': 0.4416, 'eval_samples_per_second': 328.387, 'eval_steps_per_second': 43.03, 'epoch': 1.0}
@@ -53,5 +86,4 @@ F1 FINALE: 0.9079
 {'eval_loss': 0.2209613174200058, 'eval_precision': 0.8372948500282966, 'eval_recall': 0.8852617970265029, 'eval_f1': 0.8580679165725472, 'eval_runtime': 0.3402, 'eval_samples_per_second': 426.274, 'eval_steps_per_second': 55.857, 'epoch': 5.0}
 100%|██████████| 19/19 [00:00<00:00, 63.69it/s]
 Test set evaluation metrics: {'eval_loss': 0.15055368840694427, 'eval_precision': 0.9418044077134986, 'eval_recall': 0.9146735617323852, 'eval_f1': 0.9275, 'eval_runtime': 0.3158, 'eval_samples_per_second': 459.183, 'eval_steps_per_second': 60.169, 'epoch': 5.0}
-
-F1 FINALE: 0.9275
+--------------------------------------------------------------------------------------------------------------
