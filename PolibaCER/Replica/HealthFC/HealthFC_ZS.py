@@ -11,19 +11,25 @@ from PolibaCER.Replica.HealthFC.DataCreator.DatasetMaker import get_healthfc_dat
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
 from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_classification
 from PolibaCER.Replica.HealthFC.data.Results.failed_extractor import get_failed_healtfc_data
+from PolibaCER.Replica.FactCheck.PM_API import fetch_pubmed_documents
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 healthFC_path = DATA_PATH / "HealthFC_k20_sentences.csv"
 final_result_name = "HealthFC_ZS_final_results"
-LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+justificated_outpath = DATA_PATH / "HealthFC_justified_results.csv"
+
+# ------------------------------ PARAMTERI
+# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-# LLM_MODEL = "gemini-3.5-flash-lite"
-justificated_outpath = DATA_PATH / "HealthFC_justified_results_730.csv"
+LLM_MODEL = "gemini-3.5-flash-lite"
+# LLM_MODEL = "ERROR-TEST"
 START_INDEX = 0
-NUM_ROWS = 745 #745
-NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
-EXLCUDE_NEI = False
+NUM_ROWS = 499 #750
+NEW_JUSTIFICATION = True  # Set to True to generate new justifications, False to use existing ones
+LOCAL_RETRIVAL = True  # Set to True to use local BM25 retrieval, False to fetch from PubMed API
+EXCLUDE_NEI = False
+# ------------------------------
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 healthFC_data = get_healthfc_data()
@@ -37,14 +43,18 @@ true_labels = [label_map.get(label, label) for label in healthFC_data["labels"]]
 # -------------------------------------------- BM25 INDEX ------------------------------------------- #
 if not healthFC_path.exists():
     print(f"Nessun file '{healthFC_path}' trovato su disco.\nCreo il file...")
-    # -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
-    inverted_index = load_bm25_index()
-    # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
-    start_BM25_retrieval(inverted_index, claims, output_filename="HealthFC")
+    if LOCAL_RETRIVAL:
+        inverted_index = load_bm25_index()
+        start_BM25_retrieval(inverted_index, claims, output_filename="HealthFC")
+    else:
+        abstracts = fetch_pubmed_documents(claims, folder_name="HealthFC", retmax=20)
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(healthFC_path)
+dataframe = dataframe.dropna(axis=0, how="any").reset_index(drop=True)
 print("Dataframe loaded successfully. Starting justification process...")
+if dataframe.empty:
+    raise ValueError("Dataframe is empty. Retrival failed. No claims to justify.")
 
 dataframe = dataframe[dataframe["Frase"].isin(claims)].reset_index(drop=True)
 
@@ -54,7 +64,7 @@ else:
     print(f"Loading existing justified dataframe from {justificated_outpath}...")
     dfj = pd.read_csv(justificated_outpath)
 
-if EXLCUDE_NEI:
+if EXCLUDE_NEI:
     dfj = dfj[dfj["Predicted label"].astype("string").str.strip().str.lower() != "nei"]
     print("Excluding rows with 'Predicted label' as 'NEI' from the justified dataframe.")
 
@@ -104,7 +114,7 @@ final_dataframe = final_dataframe.rename(columns={
 final_dataframe.to_csv(DATA_PATH / f"{final_result_name}_no_classfied.csv", index=False)
 
 # -------------------------------------------- JUSTIFICATION METRICS ------------------------------------------- #
-if not EXLCUDE_NEI:
+if not EXCLUDE_NEI:
     precision_for_class = precision_score(final_dataframe['True Label'], final_dataframe['Predicted Label'], labels=["True", "NEI", "False"], average=None)
     precision = precision_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
     recall = recall_score(final_dataframe["True Label"], final_dataframe["Predicted Label"], average="macro")
@@ -126,7 +136,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 zeroshot_classifier = pipeline("zero-shot-classification", model=model_name, tokenizer=tokenizer, device=device)
 
 results = []
-classes = ["True", "False", "NEI"] if not EXLCUDE_NEI else ["True", "False"]
+classes = ["True", "False", "NEI"] if not EXCLUDE_NEI else ["True", "False"]
 with open(f"{DATA_PATH / final_result_name}.txt", 'w', encoding='utf-8') as file:
     for idx, (_, row) in tqdm(enumerate(final_dataframe.iterrows()), desc="Classifying claims", unit="claim", total=len(final_dataframe)):
         validity = generate_classification(row, classes=classes, zeroshot_classifier=zeroshot_classifier)
@@ -166,7 +176,7 @@ eval_df = df[
 if eval_df.empty:
     raise ValueError("No valid true/NEI/false label pairs available to compute metrics.")
 
-labels = ["true", "false", "nei"] if not EXLCUDE_NEI else ["true", "false"]
+labels = ["true", "false", "nei"] if not EXCLUDE_NEI else ["true", "false"]
 precision_per_class = precision_score(eval_df["True Label"], eval_df["label"], labels=labels, average=None, zero_division=0)
 precision = precision_score(eval_df["True Label"], eval_df["label"], average="macro", zero_division=0)
 recall = recall_score(eval_df["True Label"], eval_df["label"], average="macro")

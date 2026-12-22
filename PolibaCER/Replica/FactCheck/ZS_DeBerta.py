@@ -1,4 +1,7 @@
-﻿def _escape_for_format(text: str) -> str:
+MAX_CONTEXT_TOKENS = 256
+
+
+def _escape_for_format(text: str) -> str:
     # Evita che eventuali '{' o '}' nel testo rompano .format(label) nella pipeline
     return str(text).replace("{", "{{").replace("}", "}}")
 
@@ -16,7 +19,15 @@ def generate_classification(row, classes=None, zeroshot_classifier=None):
     justification1 = (
         f'"prediction: {predicted_label}" for: justification used for the "{justifications}" with sentencies {sentences}'
     )
-    safe_justification = _escape_for_format(justification1)
+    tokenizer = zeroshot_classifier.tokenizer
+    context_tokens = tokenizer(
+        justification1,
+        add_special_tokens=False,
+        truncation=True,
+        max_length=MAX_CONTEXT_TOKENS,
+    )["input_ids"]
+    bounded_context = tokenizer.decode(context_tokens, skip_special_tokens=True)
+    safe_justification = _escape_for_format(bounded_context)
     hypothesis_template = f"The claim is '{{}}' for: {safe_justification}"
 
     output = zeroshot_classifier(

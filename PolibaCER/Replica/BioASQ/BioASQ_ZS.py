@@ -11,19 +11,24 @@ from PolibaCER.Replica.BioASQ.DataCreator.DatasetMaker import get_bioasq_data
 from PolibaCER.Replica.BioASQ.data.Results.failed_extractor import get_failed_bioasq_data
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
 from PolibaCER.Replica.FactCheck.ZS_DeBerta import generate_classification
+from PolibaCER.Replica.FactCheck.PM_API import fetch_pubmed_documents
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
 bioASQ_path = DATA_PATH / "BioASQ_k20_sentences.csv"
 final_result_name = "BioASQ_ZS_final_results"
-justificated_outpath = DATA_PATH / "BioASQ_justified_results_744.csv"
-LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
+justificated_outpath = DATA_PATH / "BioASQ_justified_results.csv"
+
+# ------------------------------ PARAMTERI
+# LLM_MODEL = "bartowski/Qwen2.5-7B-Instruct-GGUF:Q6_K"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
-# LLM_MODEL = "gemini-3.5-flash-lite"
+LLM_MODEL = "gemini-3.5-flash-lite"
 # LLM_MODEL = "ERROR-TEST"
 START_INDEX = 0
-NUM_ROWS = 745
+NUM_ROWS = 499 #745
 NEW_JUSTIFICATION = False  # Set to True to generate new justifications, False to use existing ones
+LOCAL_RETRIVAL = True  # Set to True to use local BM25 retrieval, False to fetch from PubMed API
+# ------------------------------
 
 # -------------------------------------------- LOAD DATA ------------------------------------------- #
 bioasq_data = get_bioasq_data()
@@ -34,14 +39,18 @@ true_labels = bioasq_data["labels"]
 # -------------------------------------------- BM25 INDEX ------------------------------------------- #
 if not bioASQ_path.exists():
     print(f"Nessun file '{bioASQ_path}' trovato su disco.\nCreo il file...")
-    # -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
-    inverted_index = load_bm25_index()
-    # -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
-    start_BM25_retrieval(inverted_index, claims, output_filename="BioASQ")
+    if LOCAL_RETRIVAL:
+        inverted_index = load_bm25_index()
+        start_BM25_retrieval(inverted_index, claims, output_filename="BioASQ")
+    else:
+        fetch_pubmed_documents(claims, folder_name="BioASQ", retmax=20, retrieval_failed_response="")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(bioASQ_path)
+dataframe = dataframe.dropna(axis=0, how="any").reset_index(drop=True)
 print("Dataframe loaded successfully. Starting justification process...")
+if dataframe.empty:
+    raise ValueError("Dataframe is empty. Retrival failed. No claims to justify.")
 
 
 if NEW_JUSTIFICATION or not justificated_outpath.exists():

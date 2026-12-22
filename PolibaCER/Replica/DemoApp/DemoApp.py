@@ -9,6 +9,7 @@ from PolibaCER.Replica.FactCheck.Justifiyer import justify_dataframe
 from PolibaCER.Replica.DemoApp.DemoClassificator import generate_classification
 from PolibaCER.Replica.FactCheck.Sparse_Retriever import start_BM25_retrieval
 from PolibaCER.Replica.FactCheck.BM25 import load_bm25_index
+from PolibaCER.Replica.FactCheck.PM_API import fetch_pubmed_documents
 
 
 DATA_PATH = Path(__file__).resolve().parents[0] / "data" / "Results"
@@ -19,7 +20,7 @@ justificated_outpath = DATA_PATH / "DemoApp_justified_result.csv"
 # LLM_MODEL = "google/diffusiongemma-26b-a4b-it"
 # LLM_MODEL = "gemma-4-31b-it"
 LLM_MODEL = "gemini-3.5-flash-lite"
-
+LOCAL_RETRIVAL = False
 
 def input_claim_text(test_claim=None):
     if test_claim is not None:
@@ -43,15 +44,19 @@ print(f"Contents of {DATA_PATH} cleaned.")
 #  ---------------------------------------------- TAKE INPUT --------------------------------------------- #
 claim = [input_claim_text()]
 
-# -------------------------------------------- LOAD BM25 INDEX ------------------------------------------- #
-inverted_index = load_bm25_index()
-# -------------------------------------------- START BM25 RETRIVAL ------------------------------------------- #
-start_BM25_retrieval(inverted_index, claim, output_filename="DemoApp")
-
+# -------------------------------------------- LOAD AND START BM25 INDEX ------------------------------------------- #
+if LOCAL_RETRIVAL:
+    inverted_index = load_bm25_index()
+    start_BM25_retrieval(inverted_index, claim, output_filename="DemoApp")
+else:
+    abstracts = fetch_pubmed_documents(claim, retmax=20, folder_name="DemoApp")
 
 # --------------------------------------------- JUSTIFY DATAFRAME ------------------------------------------- #
 dataframe = pd.read_csv(demoapp_path)
+dataframe = dataframe.dropna(axis=0, how="any").reset_index(drop=True)
 print("Dataframe loaded successfully. Starting justification process...")
+if dataframe.empty:
+    raise ValueError("Dataframe is empty. Retrival failed. No claims to justify.")
 
 dfj = justify_dataframe(dataframe, start_index=0, num_rows=len(claim), llm_model=LLM_MODEL)
 dfj = dfj.merge(
