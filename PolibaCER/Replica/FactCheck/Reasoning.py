@@ -4,8 +4,23 @@ import types
 import warnings
 
 from google import genai
-from google.genai import errors, types
+from google.genai import types
 from openai import OpenAI
+
+
+def _is_retryable_error(error):
+    status_code = getattr(error, "code", None) or getattr(error, "status_code", None)
+    try:
+        status_code = int(status_code)
+        if status_code == 429:
+            return False
+        if status_code in {500, 502, 503, 504}:
+            return True
+    except (TypeError, ValueError):
+        pass
+
+    error_name = type(error).__name__.lower()
+    return any(token in error_name for token in ("timeout", "connection", "connecterror"))
 
 
 def get_completion(prompt_template, model, max_tokens=50):
@@ -94,6 +109,7 @@ def get_completion(prompt_template, model, max_tokens=50):
         start_time = time.perf_counter()
         for attempt in range(max_attempts):
             try:
+                attempt_answer = ""
                 for chunk in client.models.generate_content_stream(model=model, contents=contents,
                                                                    config=generate_content_config):
 
@@ -101,45 +117,34 @@ def get_completion(prompt_template, model, max_tokens=50):
                     print(f"\rTempo trascorso: {elapsed:.1f} secondi", end="", flush=True)
 
                     if text := chunk.text:
-                        answer += text
+                        attempt_answer += text
 
-                break  # Exit the loop if successful
-
-
-            except errors.ServerError as error:
-
-                if error.code != 500:
+                answer = attempt_answer
+                break
+            except Exception as error:
+                if not _is_retryable_error(error):
                     warnings.warn(
                         f"Errore Google non recuperabile: {error}",
                         RuntimeWarning,
                     )
                     return standard_response()
-
                 if attempt == max_attempts - 1:
-                    answer = standard_response()
-
                     warnings.warn(
-                        "Tentativi esauriti.",
+                        f"Tentativi esauriti dopo {max_attempts} richieste "
+                        f"(ultimo errore: {error}).",
                         RuntimeWarning,
                     )
+                    answer = standard_response()
                     break
 
                 backoff_time = min(base_backoff * (2 ** attempt), max_backoff)
 
                 warnings.warn(
-                    f"Errore Google 500. Nuovo tentativo "
-                    f"({attempt + 2}/{max_attempts})...",
+                    f"Errore Google temporaneo ({error}). Nuovo tentativo "
+                    f"({attempt + 2}/{max_attempts}) tra {backoff_time} secondi...",
                     RuntimeWarning,
                 )
                 time.sleep(backoff_time)
-
-            except Exception as error:
-                warnings.warn(
-                    f"Errore durante la richiesta a Google: {error}. "
-                    "Restituita una risposta standard.",
-                    RuntimeWarning,
-                )
-                return standard_response()
 
         time.perf_counter()
 
