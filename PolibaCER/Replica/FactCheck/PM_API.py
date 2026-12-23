@@ -73,8 +73,32 @@ def search_pubmed(claim: str, retmax: int = 10) -> list[str]:
     if NCBI_EMAIL:
         params["email"] = NCBI_EMAIL
 
-    resp = _get(f"{BASE_URL}/esearch.fcgi", params=params, timeout=15)
-    return resp.json()["esearchresult"]["idlist"]
+    url = f"{BASE_URL}/esearch.fcgi"
+    last_error = None
+    for attempt in range(MAX_REQUEST_ATTEMPTS):
+        resp = _get(url, params=params, timeout=15)
+        try:
+            payload = resp.json()
+        except ValueError as error:
+            last_error = error
+        else:
+            result = payload.get("esearchresult") if isinstance(payload, dict) else None
+            idlist = result.get("idlist") if isinstance(result, dict) else None
+            if isinstance(idlist, list) and all(
+                isinstance(pmid, str) for pmid in idlist
+            ):
+                return idlist
+            last_error = ValueError(
+                f"Unexpected PubMed search response: {resp.text[:500]}"
+            )
+
+        if attempt < MAX_REQUEST_ATTEMPTS - 1:
+            time.sleep(2**attempt)
+
+    raise RuntimeError(
+        f"PubMed search returned an invalid response after "
+        f"{MAX_REQUEST_ATTEMPTS} attempts for claim {claim!r}"
+    ) from last_error
 
 
 def fetch_abstracts(pmids: list[str]) -> list[dict]:
